@@ -5,13 +5,13 @@
   - type: ItemSlots
     slots:
       blade_slot:
-        name: item-slot-component-slot-name-turbine-blade
+        name: Turbine Blade
         startingItem: null
         whitelist:
           components:
             - GasTurbineBlade
       stator_slot:
-        name: item-slot-component-slot-name-turbine-stator
+        name: Turbine Stator
         startingItem: null
         whitelist:
           components:

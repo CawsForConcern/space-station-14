@@ -407,8 +407,8 @@
 - type: entity
   parent: [ClothingBeltStorageBase, BaseSecurityContraband]
   id: ClothingPouchPeacekeeper
-  name: peacekeeper shell pouch
-  description: Tactical storage for peacekeeper shells.
+  name: less lethal grenade pouch
+  description: Tactical storage for less lethal grenades.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Neck/Pouch/grenade.rsi

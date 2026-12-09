@@ -11,6 +11,8 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
+
+#region Starlight
 using System.Linq;
 using Content.Shared.Body.Components;
 using Content.Shared.Mech.Components;
@@ -24,9 +26,7 @@ using Content.Shared.Movement.Components;
 using Robust.Shared.Random;
 using Content.Shared._Starlight.Weapons.Hitscan.Events;
 using Content.Shared._Starlight.NullSpace.Components;
-using Content.Shared._Starlight.Weapons.Cover.Components;
-using Content.Shared._Starlight.Weapons.Cover.Systems;
-using Content.Shared.Physics;
+#endregion Starlight
 
 namespace Content.Shared.Weapons.Hitscan.Systems;
 
@@ -36,9 +36,8 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ISharedAdminLogManager _log = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private TagSystem _tag = default!; //Starlight-edit arming distance
+    [Dependency] private TagSystem _tag = default!; //Starlight -- arming distance
     [Dependency] private IRobustRandom _rand = default!; // Starlight-edit
-    [Dependency] private SharedProjectileCoverSystem _cover = default!; // Starlight-edit
 
     private EntityQuery<HitscanBasicVisualsComponent> _visualsQuery;
 
@@ -89,11 +88,6 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
                     continue;
                 if(!(collide.Distance >= ent.Comp.MinDistance || _tag.HasAnyTag(collide.HitEntity, ent.Comp.NotArmedCollideWith)))
                     continue;
-                // Starlight-start
-                // Low cover (flipped tables, sandbags) only catches a share of the shots crossing it.
-                if (_cover.PassesOverCover(collide.HitEntity, ent.Owner, shooter, collide.Distance, args.Target, args.ShotDirection))
-                    continue;
-                // Starlight-end
                 if (collide.Distance < pointer - 2f && HasComp<MobMoverComponent>(collide.HitEntity))
                 {
                     if (pointer - collide.Distance > 4f) continue;
@@ -106,11 +100,6 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
                 break;
             }
         }
-
-        // Starlight-start
-        if (TryFindCover(ent, mapCords, args.ShotDirection, shooter, result?.Distance ?? ent.Comp.MaxDistance, args.Target) is { } cover)
-            result = cover;
-        // Starlight-end
 
         var distanceTried = result?.Distance ?? ent.Comp.MaxDistance;
 

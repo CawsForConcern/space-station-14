@@ -477,13 +477,13 @@
       collection: BikeHorn
     #region Starlight
     Crying:
-      path: /Audio/_Starlight/Voice/Moth/moth_cry.ogg
+      /Audio/_Starlight/Voice/Moth/moth_cry.ogg
     Cough:
-      path: /Audio/_Starlight/Voice/Moth/moth_cough.ogg
+      /Audio/_Starlight/Voice/Moth/moth_cough.ogg
     Yawn:
-      path: /Audio/_Starlight/Voice/Moth/moth_yawn.ogg
+      /Audio/_Starlight/Voice/Moth/moth_yawn.ogg
     Sigh:
-      path: /Audio/_Starlight/Voice/Moth/moth_sigh.ogg
+      /Audio/_Starlight/Voice/Moth/moth_sigh.ogg
     Gasp:
       path: /Audio/_Starlight/Voice/Moth/moth_gasp.ogg
     #endregion Starlight
@@ -665,13 +665,6 @@
         volume: -6
     Salute:
       collection: Salutes
-    # Starlight start
-    Blink:
-      collection: Blinks
-      params:
-        variation: 0.125
-    # Starlight end
-
 
 - type: emoteSounds
   id: DionaBodyEmotes
@@ -689,12 +682,6 @@
       path: /Audio/Voice/Diona/diona_salute.ogg
       params:
         volume: -5
-    # Starlight start
-    Blink:
-      collection: Blinks
-      params:
-        variation: 0.125
-    # Starlight end
 
 - type: emoteSounds
   id: ReptilianBodyEmotes
@@ -713,12 +700,6 @@
         volume: -6
     Salute:
       collection: Salutes
-    # Starlight start
-    Blink:
-      collection: Blinks
-      params:
-        variation: 0.125
-    # Starlight end
 
 - type: emoteSounds
   id: MothBodyEmotes
@@ -735,12 +716,6 @@
         volume: -6
     Salute:
       collection: Salutes
-    # Starlight start
-    Blink:
-      collection: Blinks
-      params:
-        variation: 0.125
-    # Starlight end
 
 # mobs
 - type: emoteSounds

@@ -10,7 +10,7 @@
 - type: material
   id: RawBluespaceCrystal
   stackEntity: RawBluespaceCrystal1
-  name: materials-raw-bluespace-crystal
+  name: Raw Bluespace Crystal
   unit: materials-unit-chunk
   icon: { sprite: _Starlight/Objects/Materials/materials.rsi, state: bluespace_crystal }
   color: "#2f32fa"

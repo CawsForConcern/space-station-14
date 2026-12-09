@@ -78,7 +78,7 @@ public sealed partial class AtmosMonitoringConsoleSystem : SharedAtmosMonitoring
             return;
         }
 
-        _stationAiSystem.TryWarpEyeToCoordinates((actor, null), coordinates);
+        _stationAiSystem.TryWarpEyeToCoordinates(actor, coordinates);
     }
     #endregion
     #region Event handling

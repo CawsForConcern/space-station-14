@@ -17,7 +17,10 @@ public sealed partial class AlertsUI : UIWidget
     // also known as Control.Children?
     private readonly Dictionary<AlertKey, AlertControl> _alertControls = new();
 
-    public AlertsUI() => RobustXamlLoader.Load(this);
+    public AlertsUI()
+    {
+        RobustXamlLoader.Load(this);
+    }
 
     public void SyncControls(AlertsSystem alertsSystem,
         AlertOrderPrototype? alertOrderPrototype,
@@ -40,7 +43,7 @@ public sealed partial class AlertsUI : UIWidget
         foreach (var alertControl in _alertControls.Values)
         {
             alertControl.OnPressed -= AlertControlPressed;
-            AlertContainer.Children.Remove(alertControl);
+            alertControl.Dispose();
         }
 
         _alertControls.Clear();
@@ -75,15 +78,15 @@ public sealed partial class AlertsUI : UIWidget
         {
             if (!alertKey.AlertType.HasValue)
             {
-                Logger.GetSawmill("alert").Warning("found alertkey without alerttype," +
-                                                    " alert keys should never be stored without an alerttype set: {0}", alertKey);
+                Logger.WarningS("alert", "found alertkey without alerttype," +
+                                         " alert keys should never be stored without an alerttype set: {0}", alertKey);
                 continue;
             }
 
             var alertType = alertKey.AlertType.Value;
             if (!alertsSystem.TryGet(alertType, out var newAlert))
             {
-                Logger.GetSawmill("alert").Error("Unrecognized alertType {0}", alertType);
+                Logger.ErrorS("alert", "Unrecognized alertType {0}", alertType);
                 continue;
             }
 

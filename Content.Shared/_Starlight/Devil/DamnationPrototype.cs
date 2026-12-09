@@ -13,17 +13,13 @@ public sealed partial class DamnationPrototype : IPrototype
     /// Name of the damnation
     /// </summary>
     [DataField("name")]
-    private LocId _name = "DAMNATION!!!!";
-
-    public string Name => Loc.GetString(_name);
+    public string Name = "DAMNATION!!!!";
 
     /// <summary>
     /// Description of the curse
     /// </summary>
     [DataField("description")]
-    private LocId _description = "THY END IS NOW!!!!";
-
-    public string Description => Loc.GetString(_description);
+    public string Description = "THY END IS NOW!!!!";
 
     /// <summary>
     /// Cost of the damnation. Negative are punishments, Positive are benefits.

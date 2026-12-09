@@ -141,7 +141,6 @@
     tags:
     - ClothMade
     - Bread
-    - CottonBread # Starlight
   - type: Solution
     solution:
       reagents:
@@ -170,7 +169,6 @@
     - ClothMade
     - Bread
     - Slice
-    - CottonBread # Starlight
   - type: Solution
     solution:
       reagents:
@@ -970,8 +968,8 @@
       path: /Audio/Animals/dog_bark1.ogg
     hidden: true
     damage:
-      types:
-        Blunt: 1
+      groups:
+        Brute: 1
 
 - type: entity
   parent: [SolutionVeryTiny, FoodBreadSliceBase]

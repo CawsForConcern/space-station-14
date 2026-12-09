@@ -29,6 +29,8 @@ using Robust.Shared.Timing;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Store;
 using Robust.Shared.Player;
+
+#region Starlight
 using Content.Server._Starlight.Achievement;
 using Content.Server.AlertLevel;
 using Content.Server.Chat.Systems;
@@ -52,7 +54,7 @@ using Content.Server._Starlight.Implants;
 using Content.Shared._Starlight.Implants.Components;
 using Content.Shared._Starlight.Revolutionary.Components;
 using Content.Server._Starlight.Revolutionary.Components;
-using Content.Server._Starlight.Statistics;
+#endregion Starlight
 
 namespace Content.Server.GameTicking.Rules;
 
@@ -73,7 +75,6 @@ public sealed partial class RevolutionaryRuleSystem : GameRuleSystem<Revolutiona
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private RoleSystem _role = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
-    [Dependency] private RoundStatisticsSystem _roundStatistics = default!; // Starlight
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private StationSystem _stationSystem = default!;
 
@@ -232,16 +233,13 @@ public sealed partial class RevolutionaryRuleSystem : GameRuleSystem<Revolutiona
         // (moony wrote this comment idk what it means)
         var index = (commandLost ? 1 : 0) | (revsLost ? 2 : 0);
         args.AddLine(Loc.GetString(Outcomes[index]));
-        _roundStatistics.RecordAntagOutcome(uid, "Revolutionary", _results[index]); // Starlight
 
         var sessionData = _antag.GetAntagIdentifiers(uid).ToList();
         args.AddLine(Loc.GetString("rev-headrev-count", ("initialCount", sessionData.Count)));
-        _roundStatistics.RecordAntagOutcomeStat("Revolutionary", "head_revs", sessionData.Count); // Starlight
         foreach (var (mind, data, name) in sessionData)
         {
             _role.MindHasRole<RevolutionaryRoleComponent>(mind, out var role);
             var count = CompOrNull<RevolutionaryRoleComponent>(role)?.ConvertedCount ?? 0;
-            _roundStatistics.RecordAntagOutcomeStat("Revolutionary", "converts", count); // Starlight
 
             args.AddLine(Loc.GetString("rev-headrev-name-user",
                 ("name", name),
@@ -902,16 +900,6 @@ public sealed partial class RevolutionaryRuleSystem : GameRuleSystem<Revolutiona
         // revs lost and heads died
         "rev-stalemate"
     };
-
-    #region Starlight
-    private static readonly string[] _results =
-    {
-        "ReverseStalemate",
-        "RevsWin",
-        "RevsLose",
-        "Stalemate"
-    };
-    #endregion
 
     /// <summary>
     /// STARLIGHT: Synchronizes currencies between all uplinks owned by the same head revolutionary.

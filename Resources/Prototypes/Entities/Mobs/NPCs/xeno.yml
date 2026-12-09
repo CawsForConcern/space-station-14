@@ -89,8 +89,8 @@
      collection: AlienClaw
     animation: WeaponArcBite
     damage:
-      types:
-        Piercing: 6
+      groups:
+        Brute: 6
   - type: DamageStateVisuals
     states:
       Alive:
@@ -192,8 +192,8 @@
       40: 0.7
   - type: MeleeWeapon
     damage:
-      types:
-        Slash: 6
+      groups:
+        Brute: 6
   - type: MovementSpeedModifier
     baseSprintSpeed: 4
   - type: Fixtures
@@ -242,8 +242,8 @@
   - type: MovementSpeedModifier
   - type: MeleeWeapon
     damage:
-      types:
-        Slash: 12
+     groups:
+       Brute: 12
   - type: Fixtures
     fixtures:
       fix1:
@@ -279,8 +279,8 @@
     baseSprintSpeed: 4
   - type: MeleeWeapon
     damage:
-      types:
-        Slash: 10
+     groups:
+       Brute: 10
   - type: SlowOnDamage
     speedModifierThresholds:
       50: 0.7
@@ -312,8 +312,8 @@
     baseSprintSpeed: 6.0
   - type: MeleeWeapon
     damage:
-      types:
-        Slash: 5
+     groups:
+       Brute: 5
   - type: Fixtures
     fixtures:
       fix1:
@@ -541,8 +541,8 @@
      collection: AlienClaw
     animation: WeaponArcBite
     damage:
-      types:
-        Slash: 5
+     groups:
+       Brute: 5
   - type: DamageStateVisuals
     states:
       Alive:

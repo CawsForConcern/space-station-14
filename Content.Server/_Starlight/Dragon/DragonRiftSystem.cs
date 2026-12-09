@@ -131,7 +131,7 @@ public sealed partial class DragonRiftSystem
                         }
                         else
                         {
-                            spawnPrototype = new EntProtoId("MobCarpDragon");
+                            spawnPrototype = new EntProtoId("RiftCarpHolo");
                         }
                     }
                 }

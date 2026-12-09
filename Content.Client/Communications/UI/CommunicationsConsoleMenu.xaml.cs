@@ -39,8 +39,6 @@ namespace Content.Client.Communications.UI
         private TimeSpan? AlertLevelCooldownEnd;
         private float LastAlertLevelDelay = 0;
         private TimeSpan? LastCountdownStart = null;
-        private string? _lastAlertState;
-        private string? _finishedAlertLevelCooldown;
         // Starlight End
 
         public CommunicationsConsoleMenu()
@@ -108,15 +106,7 @@ namespace Content.Client.Communications.UI
             // Starlight Start
             if (AlertLevelCooldownEnd.HasValue)
                 return;
-
-
-            var alertState = $"{(alerts is { Count: > 0 } ? string.Join("\0", alerts) : currentAlert)}\0{currentAlert}";
-            if (_lastAlertState == alertState)
-                return;
-
-            _lastAlertState = alertState;
             // Starlight End
-
             AlertLevelButton.Clear();
 
             // Starlight Start
@@ -170,12 +160,8 @@ namespace Content.Client.Communications.UI
         {
             if (currentAlertDelay > 0)
             {
-                if (!AlertLevelCooldownEnd.HasValue && _finishedAlertLevelCooldown != CurrentLevel) // Starlight
-                {
-                    AlertLevelCooldownEnd = _timing.CurTime + TimeSpan.FromSeconds(currentAlertDelay);
-                    LastAlertLevelDelay = currentAlertDelay;
-                    _finishedAlertLevelCooldown = CurrentLevel; // Starlight
-                }
+                AlertLevelCooldownEnd = _timing.CurTime + TimeSpan.FromSeconds(currentAlertDelay);
+                LastAlertLevelDelay = currentAlertDelay;
             }
             else
             {
@@ -228,13 +214,7 @@ namespace Content.Client.Communications.UI
                 if (diff <= TimeSpan.Zero)
                 {
                     AlertLevelCooldownEnd = null;
-                    // Starlight - start
-                    _finishedAlertLevelCooldown = CurrentLevel;
-                    var levelText = _loc.TryGetString($"alert-level-{CurrentLevel}", out var locName)
-                        ? locName
-                        : CurrentLevel;
-                    AlertLevelButton.SetItemText(AlertLevelButton.GetIdx(AlertLevelButton.SelectedId), levelText);
-                    // Starlight - end
+                    UpdateAlertLevels(null, CurrentLevel);
                     AlertLevelButton.Disabled = !AlertLevelSelectable;
                     AlertLevelButton.ToolTip = _loc.GetString("comms-console-menu-alert-level-button-tooltip");
                 }

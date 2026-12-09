@@ -143,10 +143,8 @@
   - type: Solution
     solution:
       reagents:
-        - ReagentId: Ash
-          Quantity: 25
-        - ReagentId: Arcryox
-          Quantity: 25
+      - ReagentId: Fresium
+        Quantity: 15
   - type: GuideHelp
     guides:
     - MinorAntagonists

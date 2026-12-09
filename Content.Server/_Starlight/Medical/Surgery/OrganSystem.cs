@@ -307,8 +307,8 @@ public sealed partial class OrganSystem : EntitySystem
          || damageRule.Damage is null
          || !TryComp<DamageableComponent>(args.Body, out _))
             return;
-        var damageSpec = _damageableSystem.GetAllDamage(ent!);
-        var transferredDamage = GetImplantTransferredDamage(damageSpec, damageRule.Damage);
+
+        var transferredDamage = GetImplantTransferredDamage(ent.Comp.Damage, damageRule.Damage);
         if (transferredDamage.Empty)
             return;
 
@@ -400,29 +400,19 @@ public sealed partial class OrganSystem : EntitySystem
     {
         if (TryComp<SpeechComponent>(args.Body, out var speech))
         {
-            var emotes = speech.AllowedEmotes.Union(ent.Comp.AllowedEmotes);
-            speech.AllowedEmotes = emotes.ToList();
+            speech.AllowedEmotes = ent.Comp.AllowedEmotes;
             if (ent.Comp.AllowAllVocalEmotes)
-            {
-                var allVocalEmotes =
-                    ProtoMan.EnumeratePrototypes<EmotePrototype>()
-                        .Where(emote => emote.Category.HasFlag(EmoteCategory.Vocal))
-                        .Select(emote => (ProtoId<EmotePrototype>)emote.ID).Except(speech.AllowedEmotes);
-                speech.AllowedEmotes = allVocalEmotes.ToList();
-            }
-
-            ;
+                speech.AllowedEmotes =
+                [
+                    .. ProtoMan.EnumeratePrototypes<EmotePrototype>().Where(emote => emote.Category.HasFlag(EmoteCategory.Vocal))
+                        .Select(emote => (ProtoId<EmotePrototype>)emote.ID)
+                ];
             Dirty(args.Body, speech);
         }
 
-        if (TryComp<VocalComponent>(args.Body, out var vocal) && vocal.EmoteSounds == null)
+        if (TryComp<VocalComponent>(args.Body, out var vocal))
             _vocal.SetSounds((args.Body, vocal), ent.Comp.Sounds);
-        if (ent.Comp.IsMuted)
-        {
-            EnsureComp<MutedComponent>(args.Body);
-            return;
-        }
-        if (HasComp<AbductorComponent>(args.Body)) return;
+        if (HasComp<AbductorComponent>(args.Body) || !ent.Comp.IsMuted) return;
         RemComp<MutedComponent>(args.Body);
     }
 
@@ -430,24 +420,15 @@ public sealed partial class OrganSystem : EntitySystem
     {
         if (TryComp<SpeechComponent>(args.Body, out var speech))
         {
-            var emotes = speech.AllowedEmotes.Except(ent.Comp.AllowedEmotes);
-            speech.AllowedEmotes = emotes.ToList();
-            if (ent.Comp.AllowAllVocalEmotes)
-            {
-                var allVocalEmotes =
-                    ProtoMan.EnumeratePrototypes<EmotePrototype>()
-                        .Where(emote => emote.Category.HasFlag(EmoteCategory.Vocal))
-                        .Select(emote => (ProtoId<EmotePrototype>)emote.ID).Except(speech.AllowedEmotes);
-                speech.AllowedEmotes = speech.AllowedEmotes.Except(allVocalEmotes).ToList();
-            }
+            speech.AllowedEmotes = new();
             Dirty(args.Body, speech);
         }
 
-        if (TryComp<VocalComponent>(args.Body, out var vocal) && ent.Comp.Sounds != null)
+        if (TryComp<VocalComponent>(args.Body, out var vocal))
             _vocal.SetSounds((args.Body, vocal), null);
 
         ent.Comp.IsMuted = HasComp<MutedComponent>(args.Body);
-        EnsureComp<MutedComponent>(args.Body);
+        AddComp<MutedComponent>(args.Body);
     }
 
     //

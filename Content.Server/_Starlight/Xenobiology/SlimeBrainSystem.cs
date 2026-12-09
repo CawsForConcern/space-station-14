@@ -1,7 +1,6 @@
 using Content.Shared._Starlight.Xenobiology;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
-using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Map;
@@ -34,7 +33,6 @@ public enum SlimeMood
 public sealed partial class SlimeBrainSystem : EntitySystem
 {
     [Dependency] private IEntityManager _entManager = default!;
-    [Dependency] private DamageableSystem _damageable = default!;
 
     /// <summary>
     /// The set of food targets slimes can safely eat.
@@ -78,8 +76,9 @@ public sealed partial class SlimeBrainSystem : EntitySystem
         if (OnlyTarget.HasValue)
             if (!(damage.DamageContainerID.HasValue && damage.DamageContainerID.Value == OnlyTarget.Value))
                 return false;
+
         // Only target entities that are not damaged enough
-        if (!(_damageable.GetTotalDamage(entity) < TargetDamageThreshold)) return false;
+        if (!(damage.TotalDamage < TargetDamageThreshold)) return false;
 
         return true;
     }

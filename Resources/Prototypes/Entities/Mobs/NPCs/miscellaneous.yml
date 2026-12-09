@@ -102,23 +102,26 @@
     - reagents: [ Water ]
       methods: [ Touch ]
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         damage:
-          Brute: -0.15
+          groups:
+            Brute: -0.15
     - reagents: [ Blood ]
       methods: [ Touch ]
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         damage:
-          Brute: -0.25
-          Burn: -0.25
+          groups:
+            Brute: -0.25
+            Burn: -0.25
     - reagents: [ RobustHarvest ]
       methods: [ Touch ]
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         damage:
-          Brute: -1
-          Burn: -1
+          groups:
+            Brute: -1
+            Burn: -1
     - reagents: [ WeedKiller, PlantBGone ]
       methods: [ Touch ]
       effects:
@@ -199,10 +202,8 @@
   - type: MeleeWeapon
     hidden: true
     damage:
-      types:
-        Blunt: 3
-        Piercing: 3
-        Slash: 3
+      groups:
+        Brute: 9
     animation: WeaponArcBite
   - type: Climbing
   - type: NameIdentifier
@@ -219,11 +220,12 @@
   - type: PotencyVisuals
   - type: Appearance
   - type: Produce
-    plantId: KillerTomatoPlants
+    seedId: killerTomato
   - type: PassiveDamage # Slight passive damage. 35 hp \ 5 min \ 60 sec = 0.08
     allowedStates:
     - Alive
     - Dead
+    damageCap: 50
     damage:
       types:
         Blunt: 0.11

@@ -21,8 +21,7 @@ namespace Content.Shared.Atmos.Piping.Binary.Components
     public enum GasCanisterVisuals
     {
         PressureState,
-        TankInserted,
-        HoseAttached // Starlight: indicates that a gas canister hose is attached.
+        TankInserted
     }
 
     #endregion

@@ -11,7 +11,7 @@
                             StyleClasses="PdaBorderRect">
                 <Label Name="CurrentLanguageLabel"
                        Access="Public"
-                       Text="{Loc 'language-menu-current'}"
+                       Text="Current Language:"
                        HorizontalExpand="True"></Label>
             </PanelContainer>
 

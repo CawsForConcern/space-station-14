@@ -1,24 +1,18 @@
 using System.Linq;
 using Content.Shared._FarHorizons.Damage;
-using Content.Shared._Starlight.Medical.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 
+#region Starlight
+using Content.Shared._Starlight.Medical.Damage;
+#endregion Starlight
+
 namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem
 {
-    /// <returns>If the damage container can take the given damage type</returns>
-    private bool SupportsType(ProtoId<DamageContainerPrototype>? container, ProtoId<DamageTypePrototype> type)
-    {
-        if (container is null)
-            return true;
-
-        return _supportedTypesByContainer[container.Value].Contains(type);
-    }
-
     /// <summary>
     ///     Directly sets the damage in a damageable component.
     ///     This method keeps the damage types supported by the DamageContainerPrototype in the component.
@@ -34,19 +28,32 @@ public sealed partial class DamageableSystem
         if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
             return;
 
-        damage = ResolveStoredDamage(damage); // Starlight
-
         foreach (var type in ent.Comp.Damage.DamageDict.Keys)
         {
-            if (!damage.DamageDict.ContainsKey(type))
-                ent.Comp.Damage.DamageDict.Remove(type);
+            if (damage.DamageDict.TryGetValue(type, out var value))
+                ent.Comp.Damage.DamageDict[type] = value;
+            else
+                ent.Comp.Damage.DamageDict[type] = 0;
         }
 
-        foreach (var (type, amount) in damage.DamageDict)
-        {
-            if (SupportsType(ent.Comp.DamageContainerID, type))
-                ent.Comp.Damage.DamageDict[type] = amount;
-        }
+        OnEntityDamageChanged((ent, ent.Comp));
+    }
+
+    /// <summary>
+    ///     Directly sets the damage specifier of a damageable component.
+    ///     This will overwrite the complete damage dict, meaning it will bulldoze the supported damage types.
+    /// </summary>
+    /// <remarks>
+    ///     This may break persistance as the supported types are reset in case the component is initialized again.
+    ///     So this only makes sense if you also change the DamageContainerPrototype in the component at the same time.
+    ///     Only use this method if you know what you are doing.
+    /// </remarks>
+    public void SetDamageSpecifier(Entity<DamageableComponent?> ent, DamageSpecifier damage)
+    {
+        if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
+            return;
+
+        ent.Comp.Damage = damage;
 
         OnEntityDamageChanged((ent, ent.Comp));
     }
@@ -129,8 +136,6 @@ public sealed partial class DamageableSystem
         if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
             return damageDone;
 
-        damage = ResolveDamageChange((ent, ent.Comp), damage); // Starlight
-
         if (damage.Empty)
             return damageDone;
 
@@ -211,10 +216,10 @@ public sealed partial class DamageableSystem
         var dict = ent.Comp.Damage.DamageDict;
         foreach (var (type, value) in damage.DamageDict)
         {
-            if (!SupportsType(ent.Comp.DamageContainerID, type))
+            // CollectionsMarshal my beloved.
+            if (!dict.TryGetValue(type, out var oldValue))
                 continue;
 
-            var oldValue = dict.GetValueOrDefault(type);
             var newValue = FixedPoint2.Max(FixedPoint2.Zero, oldValue + value);
             if (newValue == oldValue)
                 continue;
@@ -268,7 +273,7 @@ public sealed partial class DamageableSystem
             var count = keys.Count;
             // We do this to ensure that we always round up when dividing to avoid excess loops.
             // We already have logic to prevent healing more than we have.
-            var maxHeal = count == 1 ? remaining : (remaining + (FixedPoint2.Epsilon * (count - 1))) / count;
+            var maxHeal = count == 1 ? remaining : (remaining + FixedPoint2.Epsilon * (count - 1)) / count;
 
             // Iterate backwards since we're removing items.
             for (var i = count - 1; i >= 0; i--)
@@ -351,7 +356,7 @@ public sealed partial class DamageableSystem
         ProtoId<DamageGroupPrototype>? group = null)
     {
         // get the damage should be healed (either all or only from one group)
-        damage = group == null ? GetPositiveDamage(ent) : GetPositiveDamage(ent, group.Value);
+        damage = group == null ? GetDamage(ent) : GetDamage(ent, group.Value);
 
         // If trying to heal more than the total damage of damageEntity just heal everything
         return damage.GetTotal() > amount;
@@ -363,7 +368,7 @@ public sealed partial class DamageableSystem
     /// <param name="ent">entity with damage</param>
     /// <param name="group">group of damage to get values from</param>
     /// <returns></returns>
-    public DamageSpecifier GetPositiveDamage(Entity<DamageableComponent> ent, ProtoId<DamageGroupPrototype> group)
+    public DamageSpecifier GetDamage(Entity<DamageableComponent> ent, ProtoId<DamageGroupPrototype> group)
     {
         // No damage if no group exists...
         if (!_prototypeManager.Resolve(group, out var groupProto))
@@ -388,7 +393,7 @@ public sealed partial class DamageableSystem
     /// </summary>
     /// <param name="ent">entity with damage</param>
     /// <returns></returns>
-    public DamageSpecifier GetPositiveDamage(Entity<DamageableComponent> ent)
+    public DamageSpecifier GetDamage(Entity<DamageableComponent> ent)
     {
         var damage = new DamageSpecifier();
         damage.DamageDict.EnsureCapacity(ent.Comp.Damage.DamageDict.Count);
@@ -432,26 +437,13 @@ public sealed partial class DamageableSystem
                 damage.DamageDict[key] *= UniversalAllHealModifier;
         }
 
-        #region Starlight
-        foreach (var (key, value) in damage.DamageGroupDict)
-        {
-            if (value == 0)
-                continue;
-
-            if (value > 0)
-            {
-                damage.DamageGroupDict[key] *= UniversalAllDamageModifier;
-                continue;
-            }
-
-            damage.DamageGroupDict[key] *= UniversalAllHealModifier;
-        }
-
-        damage.MixMax?.Value *= UniversalAllHealModifier;
-        #endregion
-
         return damage;
     }
+
+#region Starlight
+    public void ClearAllDamage(Entity<DamageableComponent?> ent) =>
+        SetAllDamage(ent, FixedPoint2.Zero);
+#endregion
 
     /// <summary>
     ///     Sets all damage types supported by a <see cref="Components.DamageableComponent"/> to the specified value.
@@ -492,51 +484,48 @@ public sealed partial class DamageableSystem
         Dirty(ent);
     }
 
-    /// <summary>
-    /// Gets the damages currently sustained by an entity.
-    /// </summary>
-//  [Obsolete("Do not rely on the ability to determine a numerically quantifiable amount of damage")] Starlight-edit: Removed since it's lie and there's no alternative ways
-    public DamageSpecifier GetAllDamage(Entity<DamageableComponent?> ent)
-    {
-        if (!_damageableQuery.Resolve(ent, ref ent.Comp))
-            return new();
-
-        return ent.Comp.Damage.Clone();
-    }
-
-    /// <summary>
-    /// Gets the total amount of damage currently sustained by an entity.
-    /// </summary>
-//  [Obsolete("Do not rely on the ability to determine a numerically quantifiable amount of damage")] Starlight-edit: Removed since it's lie and there's no alternative ways
-    public FixedPoint2 GetTotalDamage(Entity<DamageableComponent?> ent)
+    // Begin Stellar - We need to be able to change DamageContainer to make cultists vulnerable to Holy Damage
+    public void SetDamageContainerID(Entity<DamageableComponent?> ent, ProtoId<DamageContainerPrototype>? damageContainerId)
     {
         if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
-            return FixedPoint2.Zero;
+            return;
 
-        return ent.Comp.TotalDamage;
+        ent.Comp.DamageContainerID = damageContainerId;
+        Dirty(ent);
+    }
+    // End Stellar
+
+    #region Starlight
+
+    /// <summary>
+    ///     Adds to the additive damage modifiers of the DamageableComponent
+    /// </summary>
+    public void AddAdditiveModifierSet(Entity<DamageableComponent?> ent, EntityUid source, DamageModifierSet mods)
+    {
+        if(!Resolve(ent, ref ent.Comp))
+            return;
+
+        foreach (var coefficient in mods.Coefficients)
+            ent.Comp.AdditiveCoefficients.TryAdd((source, coefficient.Key), coefficient.Value);
+
+        foreach (var modifier in mods.FlatReductions)
+            ent.Comp.AdditiveModifiers.TryAdd((source, modifier.Key), modifier.Value);
     }
 
     /// <summary>
-    /// Gets the total amount of damage currently sustained by an entity, indexed by damage group.
+    ///     Subtracts from the additive damage modifiers of the DamageableComponent
     /// </summary>
-//  [Obsolete("Do not rely on the ability to determine a numerically quantifiable amount of damage")] Starlight-edit: Removed since it's lie and there's no alternative ways
-    public IReadOnlyDictionary<ProtoId<DamageGroupPrototype>, FixedPoint2> GetDamagePerGroup(Entity<DamageableComponent?> ent)
+    public void RemoveAdditiveModifierSet(Entity<DamageableComponent?> ent, EntityUid source, DamageModifierSet mods)
     {
-        if (!_damageableQuery.Resolve(ent, ref ent.Comp))
-            return new Dictionary<ProtoId<DamageGroupPrototype>, FixedPoint2>();
+        if(!Resolve(ent, ref ent.Comp))
+            return;
 
-        return ent.Comp.DamagePerGroup;
+        foreach (var coefficient in mods.Coefficients)
+            ent.Comp.AdditiveCoefficients.Remove((source, coefficient.Key));
+
+        foreach (var modifier in mods.FlatReductions)
+            ent.Comp.AdditiveModifiers.Remove((source, modifier.Key));
     }
 
-    /// <summary>
-    /// Returns whether the entity can be damaged by the given type of damage
-    /// </summary>
-//  [Obsolete("Do not rely on the ability to determine a numerically quantifiable amount of damage")] Starlight-edit: Removed since it's lie and there's no alternative ways
-    public bool CanBeDamagedBy(Entity<DamageableComponent?> ent, ProtoId<DamageTypePrototype> type)
-    {
-        if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
-            return false;
-
-        return SupportsType(ent.Comp.DamageContainerID, type);
-    }
+    #endregion Starlight
 }

@@ -41,11 +41,12 @@
   metabolisms:
     Metabolites: #This makes it not compete with medicines, a large bonus for something that can heal
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         probability: 0.5
         damage:
-          Brute: -0.5
-          Burn: -0.5
+          groups:
+            Brute: -0.5
+            Burn: -0.5
       # Helps you stop bleeding to an extent.
       - !type:ModifyBleed
         amount: -0.25
@@ -81,10 +82,11 @@
   metabolisms:
     Metabolites:
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         probability: 0.5
         damage:
-          Brute: -0.4
+          groups:
+            Brute: -0.4
       - !type:ModifyBloodLevel
         amount: 1 # weaker than iron but pretty good all things considered
       # Starlight edit start - Make food 50% less effective for dwarfs

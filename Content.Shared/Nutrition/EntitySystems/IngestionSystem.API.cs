@@ -151,7 +151,7 @@ public sealed partial class IngestionSystem
 
         foreach (var trash in trashes)
         {
-            var spawnedTrash = PredictedSpawn(trash, position); // Starlight
+            var spawnedTrash = EntityManager.PredictedSpawn(trash, position);
 
             // If the user is holding the item
             if (!pickup)

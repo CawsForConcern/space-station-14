@@ -79,11 +79,7 @@ public struct ZoneRegion
 
     public short MarkerPriority;
 
-    public bool MarkerStrong;
-
-    public int MarkerTiles;
-
-    public bool MarkerStale;
+    public bool MarkerConflict;
 
     public int TileCount;
 

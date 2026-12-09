@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using System.Security.Cryptography;
 using Content.Shared._Starlight.Actions.Handlers;
 using Content.Shared.Alert;
@@ -12,7 +12,6 @@ using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
-using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -331,14 +330,11 @@ namespace Content.Shared.Movement.Systems
 
         private void OnAnchorState(Entity<InputMoverComponent> entity, ref AnchorStateChangedEvent args)
         {
-            if (args.Anchored || EntityManager.IsQueuedForDeletion(entity.Owner) ||
-                !TryComp<PhysicsComponent>(entity.Owner, out _))
-                return; // Starlight: cleaner checks that prevent a lot of exceptions
-
-            PhysicsSystem.TrySetBodyType(entity, BodyType.KinematicController); // Starlight: we use try instead of set because sometimes its not available yet and causes exceptions
+            if (!args.Anchored)
+                PhysicsSystem.SetBodyType(entity, BodyType.KinematicController);
         }
 
-        protected virtual void HandleDirChange(EntityUid entity, Direction dir, ushort subTick, bool state) // Starlight
+        private void HandleDirChange(EntityUid entity, Direction dir, ushort subTick, bool state)
         {
             // Relayed movement just uses the same keybinds given we're moving the relayed entity
             // the same as us.
@@ -393,7 +389,7 @@ namespace Content.Shared.Movement.Systems
             entity.Comp.TargetRelativeRotation = Angle.Zero;
         }
 
-        protected virtual void HandleRunChange(EntityUid uid, ushort subTick, bool walking) // Starlight
+        private void HandleRunChange(EntityUid uid, ushort subTick, bool walking)
         {
             MoverQuery.TryGetComponent(uid, out var moverComp);
 

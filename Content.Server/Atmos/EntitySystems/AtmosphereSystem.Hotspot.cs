@@ -1,5 +1,4 @@
 using Content.Server._Funkystation.Atmos.Events; // Funky
-using System.Globalization;
 using Content.Server.Atmos.Components;
 using Content.Server.Decals;
 using Content.Shared.Atmos;
@@ -89,7 +88,11 @@ public sealed partial class AtmosphereSystem
         if (tile.Hotspot.Temperature < Atmospherics.FireMinimumTemperatureToExist ||
             tile.Hotspot.Volume <= 1f ||
             tile.Air == null ||
-            !IsMixtureIgnitable(tile.Air))
+            tile.Air.GetMoles(Gas.Oxygen) < 0.5f ||
+            tile.Air.GetMoles(Gas.Plasma) < 0.5f &&
+            tile.Air.GetMoles(Gas.Tritium) < 0.5f &&
+            tile.Air.GetMoles(Gas.Hydrogen) < 0.5f || // Funky atmos - /tg/ gases
+            tile.Air.GetMoles(Gas.HyperNoblium) > 5f) // Funky atmos - /tg/ gases
         {
             tile.Hotspot = new Hotspot();
             InvalidateVisuals(ent, tile);
@@ -202,25 +205,35 @@ public sealed partial class AtmosphereSystem
         if (tile.Air == null)
             return;
 
-        // STARLIGHT/FUNKY START
-        // reagent fire stuff, ignition sources create hotspots through atmos, this is where we feed it back to the reagent fire systems
+        // Funky start
+        // Starlight - throttled, continuous ignition sources expose the same tile every tick.
         if (ShouldRaiseTileExposed(gridAtmosphere.Owner, tile.GridIndices, exposedTemperature))
         {
             var ev = new TileExposedEvent(tile.GridIndices, exposedTemperature, exposedVolume, sparkSourceUid);
             RaiseLocalEvent(gridAtmosphere.Owner, ref ev);
         }
-        // STARLIGHT/FUNKY END
+        // Funky end
+        var oxygen = tile.Air.GetMoles(Gas.Oxygen);
 
-        if (!IsMixtureOxidizer(tile.Air))
+        if (oxygen < 0.5f)
             return;
 
-        var isFlammable = IsMixtureIgnitable(tile.Air);
+        var plasma = tile.Air.GetMoles(Gas.Plasma);
+        var tritium = tile.Air.GetMoles(Gas.Tritium);
+        // Funkystation Start: Funky atmos - /tg/ gases
+        var hydrogen = tile.Air.GetMoles(Gas.Hydrogen);
+        var hypernob = tile.Air.GetMoles(Gas.HyperNoblium);
+
+        if (hypernob > 5f)
+            return;
+        // Funkystation End: Funky atmos - /tg/ gases
 
         if (tile.Hotspot.Valid)
         {
             if (soh)
             {
-                if (isFlammable)
+                // if (plasma > 0.5f || tritium > 0.5f) Funky atmos - /tg/ gases - removed
+                if (plasma > 0.5f || tritium > 0.5f || hydrogen > 0.5f) // Funky atmos - /tg/ gases
                 {
                     tile.Hotspot.Temperature = MathF.Max(tile.Hotspot.Temperature, exposedTemperature);
                     tile.Hotspot.Volume = MathF.Max(tile.Hotspot.Volume, exposedVolume);
@@ -230,14 +243,13 @@ public sealed partial class AtmosphereSystem
             return;
         }
 
-        if (exposedTemperature > Atmospherics.PlasmaMinimumBurnTemperature && isFlammable)
+        if (exposedTemperature > Atmospherics.PlasmaMinimumBurnTemperature && (plasma > 0.5f || tritium > 0.5f || hydrogen > 0.5f)) // Funky atmos - /tg/ gases
         {
             if (sparkSourceUid.HasValue)
             {
                 _adminLog.Add(LogType.Flammable,
                     LogImpact.High,
-                    $"Heat/spark of {ToPrettyString(sparkSourceUid.Value)} caused atmos ignition of gas: " +
-                    $"{tile.Air.ToPrettyString()}");
+                    $"Heat/spark of {ToPrettyString(sparkSourceUid.Value)} caused atmos ignition of gas: {tile.Air.Temperature.ToString():temperature}K - {oxygen}mol Oxygen, {plasma}mol Plasma, {tritium}mol Tritium, {hydrogen}mol Hydrogen"); // Funky atmos - /tg/ gases
             }
 
             tile.Hotspot = new Hotspot

@@ -4,7 +4,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Clothing.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // Starlight
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 [Access(typeof(MaskSystem))]
 public sealed partial class MaskComponent : Component
 {

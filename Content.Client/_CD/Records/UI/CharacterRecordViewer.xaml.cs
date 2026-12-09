@@ -303,7 +303,7 @@ public sealed partial class CharacterRecordViewer : FancyWindow
                 break;
             case RecordConsoleType.Admin:
                 RecordFilterType.Visible = true;
-                Title = Loc.GetString("ui-admin-records-console-title");
+                Title = "Admin records console";
                 RecordEntryViewType.Visible = true;
 
                 break;

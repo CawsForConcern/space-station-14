@@ -260,14 +260,6 @@
       #     groups:
       #       Brute: -0.1
       - !type:Vomit
-        probability: 0.5
-        conditions:
-        - !type:ReagentCondition
-          reagent: Ethanol
-          min: 0.01
-        - !type:MetabolizerTypeCondition
-          type: [ Experiment ]
-      - !type:Vomit
         probability: 0.04
         conditions:
         - !type:ReagentCondition
@@ -679,14 +671,15 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.06
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Dwarf ]
         - !type:MobStateCondition
           mobstate: Critical
         damage:
-          Burn: -1
+          groups:
+            Burn: -1
   # Starlight edit end
 
 - type: reagent
@@ -727,12 +720,6 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.06
-      - !type:EvenHealthChange
-        conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Dwarf ]
-        damage:
-          Brute: 1.5
       - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
@@ -740,6 +727,8 @@
         damage:
           types:
             Radiation: -3
+          groups:
+            Brute: 1.5
   # Starlight edit end
 
 - type: reagent
@@ -962,13 +951,14 @@
           type: [ Doll ]
         reagent: PseudoceramicPlatelets
         amount: 0.5
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Doll ]
         damage:
-          Brute: -0.75
-          Burn: -0.375
+          groups:
+            Brute: -0.75
+            Burn: -0.375
       #Starlight End
 
 - type: reagent
@@ -1184,13 +1174,14 @@
   metabolisms: # SL vampires
     Digestion:
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Bloodsucker ]
         damage:
-          Brute: -3
-          Burn: -1.25
+          groups:
+            Brute: -3
+            Burn: -1.25
       #Starlight Start
       - !type:AdjustReagent
         conditions:
@@ -1204,13 +1195,14 @@
           type: [ Doll ]
         reagent: UncookedAnimalProteins
         amount: 0.5
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Doll ]
         damage:
-          Brute: -0.75
-          Burn: -0.375
+          groups:
+            Brute: -0.75
+            Burn: -0.375
       #Starlight End
 
 - type: reagent
@@ -1230,13 +1222,14 @@
   metabolisms: # SL vampires
     Digestion:
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Bloodsucker ]
         damage:
-          Brute: -3
-          Burn: -1.25
+          groups:
+            Brute: -3
+            Burn: -1.25
       #Starlight Start
       - !type:AdjustReagent
         conditions:
@@ -1250,13 +1243,14 @@
           type: [ Doll ]
         reagent: UncookedAnimalProteins
         amount: 0.5
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Doll ]
         damage:
-          Brute: -0.75
-          Burn: -0.375
+          groups:
+            Brute: -0.75
+            Burn: -0.375
       #Starlight End
 
 - type: reagent
@@ -1282,18 +1276,13 @@
         factor: 2
       - !type:SatiateHunger
         factor: -2
-      # Starlight start, use Mixmax instead
       - !type:HealthChange
         damage:
-          mixmax:
-            value: -0.5
-            groups:
-            - Burn
-            - Brute
-            - Airloss
-            - Toxin
-            - Genetic
-      # Starlight end
+          groups:
+            Burn: -1
+            Brute: -1
+            Airloss: -1
+            Toxin: -1
 
 - type: reagent
   id: DriestMartini
@@ -1908,17 +1897,15 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.06
-      - !type:EvenHealthChange
-        conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Dwarf ]
-        damage:
-          Brute: -1
       - !type:HealthChange
         conditions:
+        - !type:TotalDamageCondition
+          max: 50
         - !type:MetabolizerTypeCondition
           type: [ Dwarf ]
         damage:
+          groups:
+            Brute: -1
           types:
             Poison: -0.5
             Heat: -0.33
@@ -2093,13 +2080,14 @@
           types:
             Asphyxiation: -1
             Bloodloss: -0.5
-      - !type:EvenHealthChange # SL vampires
+      - !type:HealthChange # SL vampires
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Bloodsucker ]
         damage:
-          Brute: -3
-          Burn: -1.25
+          groups:
+            Brute: -3
+            Burn: -1.25
       #Dolls
       - !type:AdjustReagent
         conditions:
@@ -2113,13 +2101,14 @@
           type: [ Doll ]
         reagent: UncookedAnimalProteins
         amount: 0.5
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Doll ]
         damage:
-          Brute: -0.75
-          Burn: -0.375
+          groups:
+            Brute: -0.75
+            Burn: -0.375
       #Starlight End
 
 - type: reagent
@@ -2164,14 +2153,15 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.06
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Dwarf ]
         - !type:MobStateCondition
           mobstate: Critical
         damage:
-          Brute: -1
+          groups:
+            Brute: -1
   # Starlight edit end
 
 - type: reagent
@@ -2511,9 +2501,9 @@
   fizziness: 0.4
 
 - type: reagent
-  parent: BaseAlcohol
   id: WhiteGilgamesh
   name: reagent-name-white-gilgamesh
+  parent: BaseDrink
   desc: reagent-desc-white-gilgamesh
   physicalDesc: reagent-physical-desc-creamy
   flavor: white-gilgamesh

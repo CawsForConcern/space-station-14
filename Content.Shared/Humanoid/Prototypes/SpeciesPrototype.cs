@@ -223,6 +223,5 @@ public enum SpeciesNaming : byte
     FirstDashFirst,
     TheFirstofLast,
     PrefixSuffix, // Starlight
-    LastFirst,    // Starlight Rodentia
-    IdFirst       // Starlight Sawnians
+    LastFirst,        // Starlight Rodentia
 }

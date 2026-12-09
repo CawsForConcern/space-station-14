@@ -72,7 +72,7 @@ public sealed partial class TriggerSystem
         {
             var mapCoords = _transform.GetMapCoordinates(target);
             if (predicted)
-                PredictedSpawn(proto, mapCoords, overrides); // Starlight
+                EntityManager.PredictedSpawn(proto, mapCoords, overrides); // Starlight edit
             else if (_net.IsServer)
                 Spawn(proto, mapCoords, overrides); // Starlight edit
         }

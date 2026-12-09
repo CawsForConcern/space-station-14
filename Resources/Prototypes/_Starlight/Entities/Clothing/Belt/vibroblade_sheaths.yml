@@ -14,7 +14,7 @@
   - type: ItemSlots
     slots:
       item:
-        name: item-slot-component-slot-name-sabre
+        name: Sabre
         insertVerbText: sheath-insert-verb
         ejectVerbText: sheath-eject-verb
         insertSound: /Audio/Items/sheath.ogg
@@ -58,7 +58,7 @@
   - type: ItemSlots
     slots:
       item:
-        name: item-slot-component-slot-name-sabre
+        name: Sabre
         insertVerbText: sheath-insert-verb
         ejectVerbText: sheath-eject-verb
         insertSound: /Audio/Items/sheath.ogg

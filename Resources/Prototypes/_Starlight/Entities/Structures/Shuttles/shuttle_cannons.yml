@@ -62,7 +62,7 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        name: item-slot-component-slot-name-magazine
+        name: Magazine
         startingItem: Magazine120mmGrenadeBlast
         priority: 2
         whitelist:
@@ -127,7 +127,7 @@
   - type: ItemSlots
     slots:
       cell_slot:
-        name: item-slot-component-slot-name-magazine
+        name: Magazine
         startingItem: PowerCageHigh
         insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
@@ -219,7 +219,7 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        name: item-slot-component-slot-name-magazine
+        name: Magazine
         startingItem: Magazine60mmRocket
         priority: 2
         whitelist:
@@ -481,7 +481,7 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        name: item-slot-component-slot-name-magazine
+        name: Magazine
         startingItem: Magazine50mmRocket
         priority: 2
         whitelist:
@@ -644,7 +644,7 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        name: item-slot-component-slot-name-magazine
+        name: Magazine
         startingItem: MagazineDravon75mmHE
         priority: 2
         whitelist:
@@ -729,7 +729,7 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        name: item-slot-component-slot-name-magazine
+        name: Magazine
         startingItem: MagazineAK570_90mmHE
         priority: 2
         whitelist:
@@ -974,7 +974,7 @@
   - type: ItemSlots
     slots:
       cell_slot:
-        name: item-slot-component-slot-name-power-cage
+        name: Power Cage
         startingItem: PowerCageOmega
         insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg

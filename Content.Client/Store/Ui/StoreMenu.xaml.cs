@@ -94,7 +94,7 @@ public sealed partial class StoreMenu : DefaultWindow
         ClearListings();
 
     var useGrid = _clientGridOverride ?? GridMode; // Starlight start
-    ToggleViewButton.Text = Loc.GetString(useGrid ? "store-view-grid" : "store-view-list");
+    ToggleViewButton.Text = useGrid ? "Grid" : "List";
     HoverDivider.Visible = useGrid;
     HoverPreview.Visible = useGrid;
     if (!useGrid)

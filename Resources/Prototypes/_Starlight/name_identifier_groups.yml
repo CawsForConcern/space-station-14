@@ -1,11 +1,5 @@
 - type: nameIdentifierGroup
-  id: Intellicard
+  id: Intellicard #Starlight: Adding Intellicard name identifier
   format: name-identifier-format-intellicard
   minValue: 100
   maxValue: 999
-
-- type: nameIdentifierGroup
-  id: Drone
-  format: name-identifier-format-silicon
-  minValue: 1000
-  maxValue: 9999

@@ -13,23 +13,13 @@
     - Shadekin
     - Felionoid
     - Thaven
-    - NeoArachnid
-    - NeoAvali
-    - NeoCyclorite
-    - NeoDwarf
     - NeoDiona
-    - NeoFelionoid
-    - NeoHuman
-    - NeoMoth
-    - NeoReptilian
     - NeoResomi
-    - NeoSlimePerson
-    - NeoThaven
     - NeoVox
-    - NeoVulpkanin
+    - NeoAvali
+    - NeoFelionoid
     - NeoKin
-    - NeoElf
-    - NeoLagomorph
+    - NeoThaven
   components:
     - type: AutoImplant
       implants:
@@ -788,22 +778,21 @@
     - Doll
     - Elf
     - NeoArachnid
-    - NeoAvali
-    - NeoCyclorite
-    - NeoDwarf
     - NeoDiona
-    - NeoFelionoid
-    - NeoHuman
-    - NeoMoth
     - NeoReptilian
     - NeoResomi
-    - NeoSlimePerson
-    - NeoThaven
     - NeoVox
     - NeoVulpkanin
+    - NeoAvali
+    - NeoFelionoid
     - NeoKin
-    - NeoElf
+    - NeoThaven
+    - NeoCyclorite
+    - NeoDwarf
+    - NeoMoth
+    - NeoSlimePerson
     - NeoLagomorph
+    - NeoElf
     - Neocyte
   components:
     - type: GhostRole
@@ -930,23 +919,6 @@
   id: CCGreenshieldBasic
   speciesBlacklist:
     - Vox
-    - NeoArachnid
-    - NeoAvali
-    - NeoCyclorite
-    - NeoDwarf
-    - NeoDiona
-    - NeoFelionoid
-    - NeoHuman
-    - NeoMoth
-    - NeoReptilian
-    - NeoResomi
-    - NeoSlimePerson
-    - NeoThaven
-    - NeoVox
-    - NeoVulpkanin
-    - NeoKin
-    - NeoElf
-    - NeoLagomorph
   parent: EventHumanoidCentcomm
   randomizeName: false
   components:
@@ -1105,24 +1077,3 @@
     - type: AntagImmune
     - type: NoObjectiveTarget
 
-# Blacklist for Neocyte variants, as they otherwise overwhelm the randomizer due to technically counting as separate species
-- type: randomHumanoidSettings
-  id: NeocyteVariantBlacklist
-  speciesBlacklist:
-    - NeoArachnid
-    - NeoAvali
-    - NeoCyclorite
-    - NeoDwarf
-    - NeoDiona
-    - NeoFelionoid
-    - NeoHuman
-    - NeoMoth
-    - NeoReptilian
-    - NeoResomi
-    - NeoSlimePerson
-    - NeoThaven
-    - NeoVox
-    - NeoVulpkanin
-    - NeoKin
-    - NeoElf
-    - NeoLagomorph

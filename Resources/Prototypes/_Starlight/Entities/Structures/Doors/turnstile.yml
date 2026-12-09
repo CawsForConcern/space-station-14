@@ -8,7 +8,7 @@
     accessGroups:
     - Command
   - type: AccessReader
-    access: [["Command"], ["NTPersonnel"]]
+    access: [["Command"]]
 
 - type: entity
   id: TurnstileCommand

@@ -34,7 +34,14 @@
   - type: XATReactive
     reagents:
     - Bleach
-    - SpaceCleaner # Starlight
+
+- type: xenoArchTrigger
+  id: TriggerCleaner
+  tip: artifact-trigger-hint-surfactant
+  components:
+  - type: XATReactive
+    reagents:
+    - SpaceCleaner
     - SyndicateSpaceCleaner # Starlight
 
 - type: xenoArchTrigger
@@ -46,7 +53,7 @@
     - UnstableMutagen
 
 - type: xenoArchTrigger
-  id: TriggerCoffee # Starlight, it's actually energy drinks now
+  id: TriggerCoffee
   tip: artifact-trigger-hint-coffee
   components:
   - type: XATReactive
@@ -55,9 +62,7 @@
     - CafeLatte
     - CoffeeLiqueur # Starlight start, coffee drinks
     - IrishCoffee
-    - IcedCoffee
-    - PwrGame
-    - EnergyDrink # Starlight end
+    - IcedCoffee # Starlight end
 
 - type: xenoArchTrigger
   id: TriggerLube
@@ -95,9 +100,6 @@
   - type: XATReactive
     reagents:
     - Egg
-    - Eggnog # Starlight start
-    - Mayo
-    - Mayojito # Starlight end
 
 - type: xenoArchTrigger
   id: TriggerWine

@@ -26,7 +26,6 @@ using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using System.Text.RegularExpressions;
 using Content.Server._Starlight.BugReports; // Starlight
-using Content.Server._Starlight.GameTicking;
 
 namespace Content.Server.GameTicking
 {
@@ -421,9 +420,6 @@ namespace Content.Server.GameTicking
                 _startingRound = false;
                 return;
             }
-
-            if (CurrentPreset is { } currentPreset) // Starlight
-                RaiseLocalEvent(new DynamicRuleCooldownRoundStartedEvent(currentPreset)); // Starlight
 
             // MapInitialize *before* spawning players, our codebase is too shit to do it afterwards...
             _map.InitializeMap(DefaultMap);

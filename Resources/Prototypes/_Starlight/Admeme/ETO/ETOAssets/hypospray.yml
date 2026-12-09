@@ -18,14 +18,6 @@
     sprite: _Starlight/Admeme/ETO/crackheadjetinjector.rsi
   - type: SolutionContainerVisuals
     maxFillLevels: 3
-  - type: Solution
-    id: hypospray
-    solution:
-      reagents:
-      - ReagentId: Bicaridine
-        Quantity: 10
-      - ReagentId: Ephedrine
-        Quantity: 10
   - type: SolutionRegeneration
     generated:
       reagents:
@@ -63,8 +55,9 @@
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: combatpeneto_empty
-  - type: Solution
-    solution:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
         maxVol: 30
         reagents:
         - ReagentId: Omnizine

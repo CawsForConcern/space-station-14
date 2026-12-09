@@ -34,7 +34,6 @@
   - GenpopEnter
   - GenpopLeave
   - Debrief
-  - NTPersonnel
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]

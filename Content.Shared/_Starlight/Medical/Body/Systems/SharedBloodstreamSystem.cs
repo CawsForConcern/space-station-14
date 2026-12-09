@@ -35,7 +35,7 @@ namespace Content.Shared._Starlight.Medical.Body.Systems;
 public abstract partial class SharedBloodstreamSystem : EntitySystem
 {
     public static readonly EntProtoId Bloodloss = "StatusEffectBloodloss";
-    private static readonly ProtoId<ReagentPrototype> _slimeReagent = "Slime";
+    private static readonly ProtoId<ReagentPrototype> SlimeReagent = "Slime";
 
     [Dependency] protected IPrototypeManager PrototypeManager = default!;
     [Dependency] protected SharedSolutionContainerSystem SolutionContainer = default!;
@@ -302,7 +302,10 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         }
     }
 
-    private void OnBeingGibbed(Entity<BloodstreamComponent> ent, ref GibbedBeforeDeletionEvent args) => SpillAllSolutions(ent.AsNullable());
+    private void OnBeingGibbed(Entity<BloodstreamComponent> ent, ref GibbedBeforeDeletionEvent args)
+    {
+        SpillAllSolutions(ent.AsNullable());
+    }
 
     private void OnApplyMetabolicMultiplier(Entity<BloodstreamComponent> ent, ref ApplyMetabolicMultiplierEvent args)
     {
@@ -334,7 +337,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     private void OnMarkingsUpdate(Entity<BloodstreamComponent> ent, ref MarkingsUpdateEvent args)
     {
         if (ent.Comp.BloodReagentColor != null
-            || !ent.Comp.BloodReferenceSolution.ContainsPrototype(_slimeReagent))
+            || !ent.Comp.BloodReferenceSolution.ContainsPrototype(SlimeReagent))
         {
             return;
         }
@@ -461,7 +464,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
 
         foreach (var (referenceReagent, referenceQuantity) in ent.Comp.BloodReferenceSolution)
         {
-            var error = (referenceQuantity * referenceFactor) - bloodSolution.GetTotalPrototypeQuantity(referenceReagent.Prototype);
+            var error = referenceQuantity * referenceFactor - bloodSolution.GetTotalPrototypeQuantity(referenceReagent.Prototype);
             var adjustedAmount = referenceQuantity * ratio;
 
             if (error > 0)
@@ -534,6 +537,9 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
                     break;
             }
 
+            // Funky Wall Stains
+            var splashEv = new SplashOnWallEvent(xform.Coordinates, tempSolution.Clone());
+            RaiseLocalEvent(ref splashEv);
             // Forky - end
 
             _puddle.TrySpillAt(ent.Owner, tempSolution, out _, sound: false);
@@ -623,7 +629,10 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     /// Change what someone's blood is made of, on the fly.
     /// </summary>
     [Obsolete("ChangeBloodReagent is obsolete, please use ChangeBloodReagents.")]
-    public void ChangeBloodReagent(Entity<BloodstreamComponent?> ent, ProtoId<ReagentPrototype> reagent) => ChangeBloodReagents(ent, new([new(reagent, 1)]));
+    public void ChangeBloodReagent(Entity<BloodstreamComponent?> ent, ProtoId<ReagentPrototype> reagent)
+    {
+        ChangeBloodReagents(ent, new([new(reagent, 1)]));
+    }
 
     /// <summary>
     /// Change what someone's blood is made of, on the fly.
@@ -741,7 +750,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             return true;
         }
 
-        if (!bloodstream.BloodReferenceSolution.ContainsPrototype(_slimeReagent)
+        if (!bloodstream.BloodReferenceSolution.ContainsPrototype(SlimeReagent)
             || !TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
         {
             return false;

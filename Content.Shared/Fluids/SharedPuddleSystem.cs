@@ -95,9 +95,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
 
         _deletionQueue.Clear();
 
-        // Starlight - avoid enumerating every evaporation component between scheduled ticks.
-        if (_timing.CurTime >= _nextEvaporationUpdate)
-            TickEvaporation();
+        TickEvaporation();
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs ev)
@@ -327,12 +325,9 @@ public abstract partial class SharedPuddleSystem : EntitySystem
     private void UpdateSlow(EntityUid uid, Solution solution)
     {
         var maxViscosity = 0f;
-        foreach (var (reagent, quantity) in solution.Contents) // Starlight
+        foreach (var (reagent, _) in solution.Contents)
         {
             var reagentProto = _prototypeManager.Index<ReagentPrototype>(reagent.Prototype);
-            if (quantity < reagentProto.ViscosityMin) // Starlight
-                continue; // Starlight
-
             maxViscosity = Math.Max(maxViscosity, reagentProto.Viscosity);
         }
 

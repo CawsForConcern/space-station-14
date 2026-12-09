@@ -32,13 +32,14 @@
           type: [ Doll ]
         reagent: PseudoceramicPlatelets
         amount: 0.5
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Doll ]
         damage:
-          Brute: -0.75
-          Burn: -0.375
+          groups:
+            Brute: -0.75
+            Burn: -0.375
       - !type:SatiateThirst
         factor: 1.0
         conditions:
@@ -51,13 +52,14 @@
           - !type:MetabolizerTypeCondition
             type: [ Human ]
             inverted: true
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Bloodsucker ]
         damage:
-          Brute: -3
-          Burn: -1.25
+          groups:
+            Brute: -3
+            Burn: -1.25
     #Starlight Start
     Bloodstream: #Dolls heal from injected blood too
       effects:
@@ -67,13 +69,14 @@
           type: [ Doll ]
         reagent: PseudoceramicPlatelets
         amount: 0.5
-      - !type:EvenHealthChange
+      - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Doll ]
         damage:
-          Brute: -0.75
-          Burn: -0.375
+          groups:
+            Brute: -0.75
+            Burn: -0.375
       - !type:HealthChange # Don't inject someone else's blood into yourself! Your own blood won't actually metabolise. #Starlight: Unless you are a doll. Also, ever heard of blood transfusions??
         conditions:
         - !type:MetabolizerTypeCondition
@@ -113,7 +116,6 @@
   standsout: true
   physicalDesc: reagent-physical-desc-viscous
   viscosity: 0.25
-  viscosityMin: 1 # Starlight
   tileReactions:
     - !type:SpillTileReaction
   metabolisms:
@@ -146,7 +148,6 @@
   recognizable: true
   physicalDesc: reagent-physical-desc-sticky
   viscosity: 0.10
-  viscosityMin: 1 # Starlight
   tileReactions:
     - !type:SpillTileReaction
   metabolisms:

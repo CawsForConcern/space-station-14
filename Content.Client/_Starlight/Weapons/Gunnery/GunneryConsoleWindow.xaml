@@ -5,7 +5,7 @@
     xmlns:gunnery="clr-namespace:Content.Client._Starlight.Weapons.Gunnery"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     x:Class="Content.Client._Starlight.Weapons.Gunnery.GunneryConsoleWindow"
-    Title="{Loc 'gunnery-title'}"
+    Title="Gunnery Console"
     SetSize="1100 740"
     MinSize="800 540">
 
@@ -48,27 +48,27 @@
 
                 <CheckBox
                     Name="FilterEnergy"
-                    Text="{Loc 'gunnery-energy'}"
+                    Text="Energy"
                     Pressed="True"
-                    ToolTip="{Loc 'gunnery-energy-tooltip'}" />
+                    ToolTip="Show energy weapons" />
 
                 <CheckBox
                     Name="FilterRocket"
-                    Text="{Loc 'gunnery-rocket'}"
+                    Text="Rocket"
                     Pressed="True"
-                    ToolTip="{Loc 'gunnery-rocket-tooltip'}" />
+                    ToolTip="Show rocket/missile launchers" />
 
                 <CheckBox
                     Name="FilterBallistic"
-                    Text="{Loc 'gunnery-ballistic'}"
+                    Text="Ballistic"
                     Pressed="True"
-                    ToolTip="{Loc 'gunnery-ballistic-tooltip'}" />
+                    ToolTip="Show ballistic artillery" />
 
                 <CheckBox
                     Name="FilterUnknown"
-                    Text="{Loc 'gunnery-other'}"
+                    Text="Other"
                     Pressed="True"
-                    ToolTip="{Loc 'gunnery-other-tooltip'}" />
+                    ToolTip="Show uncategorised weapons" />
 
             </BoxContainer>
 
@@ -92,11 +92,11 @@
             <!-- Legend -->
             <BoxContainer Orientation="Horizontal" Margin="2,0,2,2" SeparationOverride="8">
                 <Label Text="■" FontColorOverride="#44FF44" />
-                <Label Text="{Loc 'gunnery-ready'}" FontColorOverride="#888888" />
+                <Label Text="Ready" FontColorOverride="#888888" />
                 <Label Text="■" FontColorOverride="#FF4444" />
-                <Label Text="{Loc 'gunnery-cooldown'}" FontColorOverride="#888888" />
+                <Label Text="Cooldown" FontColorOverride="#888888" />
                 <Label Text="■" FontColorOverride="#FF8800" />
-                <Label Text="{Loc 'gunnery-no-ammo'}" FontColorOverride="#888888" />
+                <Label Text="No ammo" FontColorOverride="#888888" />
             </BoxContainer>
 
             <PanelContainer VerticalExpand="True">

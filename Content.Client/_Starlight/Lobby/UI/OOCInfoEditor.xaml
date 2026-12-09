@@ -6,13 +6,13 @@
             <BoxContainer
                 Name="PersonalNotes" Access="Public"
                 Orientation="Vertical" VerticalExpand="True">
-                <Label Text="{Loc 'character-info-personal-notes'}"/>
+                <Label Text="Personal Notes:"/>
                 <TextEdit Name="PersonalNotesInput" Access="Public" MinSize="220 100" Margin="10" HorizontalExpand="True" VerticalExpand="True" />
             </BoxContainer>
             <BoxContainer
                 Name="OOCNotes" Access="Public"
                 Orientation="Vertical" VerticalExpand="True" >
-                <Label Text="{Loc 'character-info-ooc-notes'}"/>
+                <Label Text="OOC Notes:"/>
                 <TextEdit Name="OOCNotesInput" Access="Public" MinSize="220 100" Margin="10" HorizontalExpand="True" VerticalExpand="True" />
             </BoxContainer>
         </BoxContainer>

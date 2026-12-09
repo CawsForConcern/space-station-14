@@ -104,8 +104,8 @@
   - type: MobThresholds # tankier
     thresholds:
       0: Alive
-      150: Critical # Starlight
-      400: Dead # Same as destruction threshold. Borgs act exactly like crit when dead, except for ghosting on move # Starlight
+      250: Critical
+      750: Dead # Same as destruction threshold. Borgs act exactly like crit when dead, except for ghosting on move
     stateAlertDict:
       Alive: BorgHealth
       Critical: BorgCrit
@@ -116,7 +116,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 112 # Starlight crit * 0.75
+        damage: 190
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -125,7 +125,7 @@
             volume: 5
     - trigger:
         !type:DamageTrigger
-        damage: 400 # Starlight
+        damage: 750
       behaviors:
       - !type:PlaySoundBehavior
         sound:

@@ -1,6 +1,4 @@
-using Content.Shared.Roles;
 using Robust.Shared.Network;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Starlight.CryoTeleportation;
 
@@ -21,18 +19,6 @@ public sealed partial class TargetCryoTeleportationComponent : Component
 
     [DataField]
     public NetUserId? UserId;
-
-    /// <summary>
-    /// Job this body spawned as. Reopened on cryo if the player has moved on.
-    /// </summary>
-    [DataField]
-    public ProtoId<JobPrototype>? Job;
-
-    /// <summary>
-    /// Player who spawned as <see cref="Job"/>. Unlike <see cref="UserId"/>, never changes.
-    /// </summary>
-    [DataField]
-    public NetUserId? JobHolder;
 
     /// <summary>
     /// Determines how much extra time we need to wait for cryo teleportation.

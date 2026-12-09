@@ -31,12 +31,10 @@ public sealed partial class BarSignSystem : EntitySystem
 
     private void OnMapInit(Entity<BarSignComponent> ent, ref MapInitEvent args)
     {
-        BarSignPrototype? newPrototype;
-        if (ent.Comp.Current is null)
-            newPrototype = _random.Pick(GetAllBarSigns(_prototypeManager));
-        else if (!_prototypeManager.Resolve(ent.Comp.Current, out newPrototype))
+        if (ent.Comp.Current != null)
             return;
 
+        var newPrototype = _random.Pick(GetAllBarSigns(_prototypeManager));
         SetBarSign(ent, newPrototype);
     }
 
@@ -79,6 +77,9 @@ public sealed partial class BarSignSystem : EntitySystem
     /// </summary>
     public void SetBarSign(Entity<BarSignComponent> ent, BarSignPrototype newPrototype)
     {
+        if (ent.Comp.Current == newPrototype.ID)
+            return;
+
         if (HasComp<EmpDisabledComponent>(ent))
             return;
 

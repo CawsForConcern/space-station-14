@@ -1,7 +1,7 @@
 - type: ghostTheme
   id: angel
-  name: ghost-theme-angel-name
-  description: ghost-theme-angel-desc
+  name: angel
+  description: Watchful guardian.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/angel.rsi
@@ -22,8 +22,8 @@
 
 - type: ghostTheme
   id: ClownTheme
-  name: ghost-theme-clown-theme-name
-  description: ghost-theme-clown-theme-desc
+  name: Clown
+  description: Honk from beyond the veil.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/clown.rsi
@@ -36,8 +36,8 @@
 
 - type: ghostTheme
   id: FaithlessTheme
-  name: ghost-theme-faithless-theme-name
-  description: ghost-theme-faithless-theme-desc
+  name: Faithless
+  description: A wandering faithless spirit.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/faithless.rsi
@@ -50,8 +50,8 @@
 
 - type: ghostTheme
   id: MushroomTheme
-  name: ghost-theme-mushroom-theme-name
-  description: ghost-theme-mushroom-theme-desc
+  name: Mushroom
+  description: Soft spores, gentle haunting.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/mushroom.rsi
@@ -64,8 +64,8 @@
 
 - type: ghostTheme
   id: WalkerTheme
-  name: ghost-theme-walker-theme-name
-  description: ghost-theme-walker-theme-desc
+  name: Walker
+  description: Still shambling after death.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/walker.rsi
@@ -78,8 +78,8 @@
 
 - type: ghostTheme
   id: ShadowDemon
-  name: ghost-theme-shadow-demon-name
-  description: ghost-theme-shadow-demon-desc
+  name: Shadow Demon
+  description: Its just observing… right? Right?
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/shadow_demon.rsi
@@ -98,8 +98,8 @@
 
 - type: ghostTheme
   id: WizdenCarp
-  name: ghost-theme-wizden-carp-name
-  description: ghost-theme-wizden-carp-desc
+  name: Wizden Carp
+  description: Almost magical.
   colorizeable: true
   spriteSpecifier:
     sprite:

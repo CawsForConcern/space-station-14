@@ -18,9 +18,9 @@
 
 - type: damnation
   id: Soul
-  name: devil-damnation-soul-name
+  name: my soul
   category: psyche
-  description: devil-damnation-soul-desc
+  description: The signator forfeits their soul to you. Upon death, their soul will be sent to the depths of hell, rendering their corpse unrevivable.
   cost: -10
   components:
   - type: Unrevivable
@@ -32,9 +32,9 @@
 
 - type: damnation
   id: Pacifism
-  name: devil-damnation-pacifism-name
+  name: give up my will to fight
   category: psyche
-  description: devil-damnation-pacifism-desc
+  description: The signator gives up their inner fight, becoming unable to bring harm to anything living or inanimate.
   cost: -3
   components:
   - type: Pacified
@@ -42,9 +42,9 @@
 
 - type: damnation
   id: Blindness
-  name: devil-damnation-blindness-name
+  name: give up my sight
   category: constitution
-  description: devil-damnation-blindness-desc
+  description: The signator forfeits their ability to see.
   cost: -3
   components:
   - type: PermanentBlindness
@@ -52,9 +52,9 @@
 
 - type: damnation
   id: Time
-  name: devil-damnation-time-name
+  name: give up my life
   category: constitution
-  description: devil-damnation-time-desc
+  description: The signator forfeits their life, leaving them with five minutes left to live.
   cost: -8
   reverseOnRemove: false # prevent cheesing it for points
   components:
@@ -62,9 +62,9 @@
 
 - type: damnation
   id: Credits
-  name: devil-damnation-credits-name
+  name: give up my riches
   category: materiel
-  description: devil-damnation-credits-desc
+  description: The signator forfeits 5000 credits.
   cost: -5
   actions:
   - !type:DamnationActionDeductCredits
@@ -72,18 +72,18 @@
 
 - type: damnation
   id: Purpose
-  name: devil-damnation-purpose-name
+  name: lose my purpose
   category: psyche
-  description: devil-damnation-purpose-desc
+  description: The signator received a fate worse than death.
   cost: -6
   components:
   - type: Cluwne
 
 - type: damnation
   id: Humanity
-  name: devil-damnation-humanity-name
+  name: lose my humanity
   category: constitution
-  description: devil-damnation-humanity-desc
+  description: The signator will regress into a more primitive form.
   cost: -5
   actions:
   - !type:DamnationActionPolymorph
@@ -91,18 +91,18 @@
 
 - type: damnation
   id: Organ
-  name: devil-damnation-organ-name
+  name: give up an organ
   category: constitution
-  description: devil-damnation-organ-desc
+  description: The signator loses a random organ. This could be anything from their lungs to a kidney.
   cost: -6
   actions:
   - !type:DamnationActionRemoveOrgan
 
 - type: damnation
   id: Terminator
-  name: devil-damnation-terminator-name
+  name: become a target
   category: materiel
-  description: devil-damnation-terminator-desc
+  description: The future is imperceptibly modified, putting the signator square in the sights of a vengeful actor.
   cost: -4
   maxUses: 1
   actions:
@@ -110,18 +110,18 @@
 
 - type: damnation
   id: Mute
-  name: devil-damnation-mute-name
+  name: lose my voice
   category: constitution
-  description: devil-damnation-mute-desc
+  description: Makes the signator mute
   cost: -2
   components:
   - type: Muted
 
 - type: damnation
   id: Stink
-  name: devil-damnation-stink-name
+  name: have a foul odor
   category: constitution
-  description: devil-damnation-stink-desc
+  description: The signator constantly leeches ammonia.
   cost: -1
   components:
   - type: IntermittentGasEmitter
@@ -133,9 +133,9 @@
 
 - type: damnation
   id: SpaceImmunity
-  name: devil-damnation-space-immunity-name
+  name: gain immunity to space
   category: constitution
-  description: devil-damnation-space-immunity-desc
+  description: The signator becomes immune to space, no longer bound by their fear.
   cost: 8
   removedComponents:
   - type: Barotrauma
@@ -154,9 +154,9 @@
 
 - type: damnation
   id: AllSeeing
-  name: devil-damnation-all-seeing-name
+  name: gain knowledge of my surroundings
   category: psyche
-  description: devil-damnation-all-seeing-desc
+  description: the signator can perceive through walls.
   cost: 6
   components:
     - type: ThermalVision
@@ -164,9 +164,9 @@
 
 - type: damnation
   id: Magic
-  name: devil-damnation-magic-name
+  name: gain arcane powers
   category: materiel
-  description: devil-damnation-magic-desc
+  description: The signator learns some magical transport spells.
   cost: 16
   maxUses: 2
   components:
@@ -175,9 +175,9 @@
 
 - type: damnation
   id: Health
-  name: devil-damnation-health-name
+  name: gain self rejuvenation
   category: constitution
-  description: devil-damnation-health-desc
+  description: The signator gains the ability to totally restore their health, once.
   cost: 10
   reverseOnRemove: true
   actions:
@@ -187,9 +187,9 @@
 
 - type: damnation
   id: Power
-  name: devil-damnation-power-name
+  name: gain power over others
   category: materiel
-  description: devil-damnation-power-desc
+  description: The signator gains a piece of armor and a blade, so that they can rend their will upon the world.
   cost: 6
   actions:
   - !type:DamnationActionSpawnLoot
@@ -197,9 +197,9 @@
 
 - type: damnation
   id: Gun
-  name: devil-damnation-gun-name
+  name: receive a great equalizer
   category: materiel
-  description: devil-damnation-gun-desc
+  description: The signator receives a gun. We bought some arms futures and it didn't exactly turn out, need to get this crap off our hands.
   cost: 10
   actions:
   - !type:DamnationActionSpawnLoot
@@ -207,18 +207,18 @@
 
 - type: damnation
   id: Electricity
-  name: devil-damnation-electricity-name
+  name: gain immunity to electricity
   category: constitution
-  description: devil-damnation-electricity-desc
+  description: The signator becomes.... insulated
   cost: 4
   components:
   - type: Insulated
 
 - type: damnation
   id: Noslip
-  name: devil-damnation-noslip-name
+  name: gain a sure footing
   category: constitution
-  description: devil-damnation-noslip-desc
+  description: The signator cannot slip anymore
   cost: 5
   components:
   - type: NoSlip
@@ -227,8 +227,8 @@
 
 - type: damnation
   id: TestFail
-  name: devil-damnation-test-fail-name
-  description: devil-damnation-test-fail-desc
+  name: fail to sign
+  description: The contract will never be able to complete
   cost: -10
   actions:
   - !type:DamnationActionFail

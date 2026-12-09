@@ -50,64 +50,64 @@
 
 - type: storeCategory
   id: SLBrigmedic
-  name: store-category-slbrigmedic
+  name: Medical
 
 - type: storeCategory
   id: SLFashionSkirt
-  name: store-category-slfashion-skirt
+  name: Luxury dresses
 
 - type: storeCategory
   id: SLFashionSuit
-  name: store-category-slfashion-suit
+  name: Elegant suits
 
 - type: storeCategory
   id: SLFashionHead
-  name: store-category-slfashion-head
+  name: Hats & Helmets
 
 - type: storeCategory
   id: SLFashionOther
-  name: store-category-slfashion-other
+  name: Other
 
 # shuttle build uplink
 - type: storeCategory
   id: ShuttleUplinkEquipment
-  name: store-category-shuttle-uplink-equipment
+  name: Space equipment
   priority: 0
 
 - type: storeCategory
   id: ShuttleUplinkResources
-  name: store-category-shuttle-uplink-resources
+  name: Materials
   priority: 3
 
 - type: storeCategory
   id: ShuttleUplinkShipbuilding
-  name: store-category-shuttle-uplink-shipbuilding
+  name: Shuttle utilities
   priority: 4
 
 - type: storeCategory
   id: ShuttleUplinkMedicine
-  name: store-category-shuttle-uplink-medicine
+  name: Medical utilities
   priority: 6
 
 - type: storeCategory
   id: ShuttleUplinkExtra
-  name: store-category-shuttle-uplink-extra
+  name: Extra
   priority: 7
 
 # menacing shuttle build uplink
 - type: storeCategory
   id: MenacingShuttleUplinkEquipment
-  name: store-category-menacing-shuttle-uplink-equipment
+  name: Syndicate equipment
   priority: 1
 
 - type: storeCategory
   id: MenacingShuttleUplinkWeapons
-  name: store-category-menacing-shuttle-uplink-weapons
+  name: Weaponry
   priority: 2
 
 - type: storeCategory
   id: MenacingShuttleUplinkPirate
-  name: store-category-menacing-shuttle-uplink-pirate
+  name: Pirate
   priority: 5
 
 # agent uplink
@@ -119,62 +119,62 @@
 
 - type: storeCategory
   id: SalvageEquipment
-  name: store-category-salvage-equipment
+  name: Equipment
 
 - type: storeCategory
   id: SalvageWeapons
-  name: store-category-salvage-weapons
+  name: Weapons
 
 - type: storeCategory
   id: SalvageConsumeables
-  name: store-category-salvage-consumeables
+  name: Consumeables
 
 - type: storeCategory
   id: SalvageMercenaryEquipment
-  name: store-category-salvage-mercenary-equipment
+  name: Scrapper
 
 - type: storeCategory
   id: SalvageCybernetics
-  name: store-category-salvage-cybernetics
+  name: Cybernetics
 
 # mining
 - type: storeCategory
   id: MiningEquipment
-  name: store-category-mining-equipment
+  name: Equipment
 
 - type: storeCategory
   id: MiningConsumeables
-  name: store-category-mining-consumeables
+  name: Consumeables
 
 # USSP
 
 - type: storeCategory
   id: RevUplinkWeaponry
-  name: store-category-rev-uplink-weaponry
+  name: Armaments
 
 - type: storeCategory
   id: RevUplinkPassive
-  name: store-category-rev-uplink-passive
+  name: GLOBAL
 
 - type: storeCategory
   id: RevUplinkWearables
-  name: store-category-rev-uplink-wearables
+  name: Wearables
 
 - type: storeCategory
   id: RevUplinkImplants
-  name: store-category-rev-uplink-implants
+  name: Implants
 
 - type: storeCategory
   id: RevUplinkShuttle
-  name: store-category-rev-uplink-shuttle
+  name: Artillery
 
 - type: storeCategory
   id: RevUplinkDeception
-  name: store-category-rev-uplink-deception
+  name: Deception
 
 - type: storeCategory
   id: RevUplinkPointless
-  name: store-category-rev-uplink-pointless
+  name: Glory
 
 # Elf Cantrips
 

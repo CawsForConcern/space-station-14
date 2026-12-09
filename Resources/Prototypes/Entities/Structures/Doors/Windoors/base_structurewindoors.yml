@@ -175,10 +175,8 @@
   - type: StaticPrice
     price: 150
   - type: PryUnpowered
-  - type: Tag
+  - type: Tag #Starlight -- minimum arming distance
     tags:
-      - DoorRemoteWhitelist
-      # This tag is used by door remotes to allow or not a door remote to normally be able to interact with a door
       - BulletUnarmedCollide #Starlight -- Make bullet pre-arming not phase through windoors
   # ES Start
   - type: ESSparkOnHit
@@ -259,8 +257,6 @@
     tags:
       - SecureWindoor
       # This tag is used to nagivate the Airlock construction graph. It's needed because the construction graph is shared between Airlock, AirlockGlass, and HighSecDoor
-      - DoorRemoteWhitelist
-      # This tag is used by door remotes to allow or not a door remote to normally be able to interact with a door
       - BulletUnarmedCollide #Starlight -- Make bullet pre-arming not phase through windoors
 
 #Plasma Windoors
@@ -406,8 +402,6 @@
     tags:
       - SecurePlasmaWindoor
       # This tag is used to nagivate the Airlock construction graph. It's needed because the construction graph is shared between Airlock, AirlockGlass, and HighSecDoor
-      - DoorRemoteWhitelist
-      # This tag is used by door remotes to allow or not a door remote to normally be able to interact with a door
 
 
 #Uranium Windoors
@@ -553,5 +547,3 @@
     tags:
       - SecureUraniumWindoor
       # This tag is used to nagivate the Airlock construction graph. It's needed because the construction graph is shared between Airlock, AirlockGlass, and HighSecDoor
-      - DoorRemoteWhitelist
-      # This tag is used by door remotes to allow or not a door remote to normally be able to interact with a door

@@ -11,7 +11,7 @@ public sealed partial class GunJamDefectComponent : DefectComponent
 {
     public GunJamDefectComponent()
     {
-        DefectLabel = "defect-label-damaged-bolt";
+        DefectLabel = "damaged bolt";
     }
 
     // Whether the gun is currently jammed.

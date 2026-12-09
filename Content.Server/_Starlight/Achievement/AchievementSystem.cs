@@ -68,7 +68,7 @@ using Content.Shared._Starlight.VentCrawl.Components;
 using Content.Shared._Starlight.Revolutionary.Components;
 using Content.Shared._Starlight.Store.Events;
 using Content.Server._Starlight.Roles;
-using Content.Shared._Starlight.Medical.HealthAnalyzer;
+using Content.Shared._Starlight.Medical;
 
 namespace Content.Server._Starlight.Achievement;
 
@@ -88,7 +88,6 @@ public sealed partial class AchievementSystem : EntitySystem
     [Dependency] private PowerCellSystem _powerCell = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private DamageableSystem _damageableSystem = default!;
 
     private static readonly TimeSpan _achievementHydrationRetryDelay = TimeSpan.FromSeconds(3);
     private static readonly ProtoId<TagPrototype> _arrowTag = "Arrow";
@@ -593,7 +592,7 @@ public sealed partial class AchievementSystem : EntitySystem
     private void OnDamageableChanged(EntityUid uid, DamageableComponent damageable, ref DamageChangedEvent args)
     {
         if (!_playerManager.TryGetSessionByEntity(uid, out var session)
-            || _damageableSystem.GetTotalDamage(uid).Float() < HesDeadJimDamageThreshold
+            || damageable.TotalDamage.Float() < HesDeadJimDamageThreshold
             || !HasRequiredDamageGroups(damageable))
         {
             return;
@@ -862,7 +861,7 @@ public sealed partial class AchievementSystem : EntitySystem
     {
         foreach (var groupId in HealthAnalyzerFormatting.DamageGroupOrder)
         {
-            if (!_damageableSystem.GetDamagePerGroup(damageable.Owner).TryGetValue(groupId, out var damage)
+            if (!damageable.DamagePerGroup.TryGetValue(groupId, out var damage)
                 || damage.Float() <= 0f)
             {
                 return false;

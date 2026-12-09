@@ -32,7 +32,8 @@ public sealed partial class BorgSelectTypeMenu : FancyWindow
 
     private BorgTypePrototype? _selectedBorgType;
 
-    public event Action<ProtoId<BorgTypePrototype>, EntityPrototype?>? ConfirmedBorgType; // Starlight - carries the subtype
+    public event Action<ProtoId<BorgTypePrototype>>? ConfirmedBorgType;
+    public event Action<EntityPrototype?>? ConfirmBorgSubtype; // Starlight event - borg subtypes
 
     private static readonly List<ProtoId<GuideEntryPrototype>> GuidebookEntries = new() { "Cyborgs", "Robotics" };
 
@@ -111,7 +112,7 @@ public sealed partial class BorgSelectTypeMenu : FancyWindow
         if (_selectedBorgType != null)
         {
             ChassisSpriteSelection.Update(_selectedBorgType);
-            ConfirmTypeButton.Disabled = !ChassisSpriteSelection.HasSelection; // Starlight
+            ConfirmTypeButton.Disabled = ChassisSpriteSelection.SubtypePrototype == null;
         }
         // Afterlight end
 
@@ -125,7 +126,8 @@ public sealed partial class BorgSelectTypeMenu : FancyWindow
         if (_selectedBorgType == null)
             return;
 
-        ConfirmedBorgType?.Invoke(_selectedBorgType, ChassisSpriteSelection.SubtypePrototype); // Afterlight
+        ConfirmBorgSubtype?.Invoke(ChassisSpriteSelection.SubtypePrototype); // Afterlight
+        ConfirmedBorgType?.Invoke(_selectedBorgType);
     }
 
     private static string PrototypeName(BorgTypePrototype prototype)

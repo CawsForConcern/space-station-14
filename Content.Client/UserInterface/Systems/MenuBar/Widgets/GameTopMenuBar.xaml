@@ -79,7 +79,7 @@
         Access="Internal"
         Icon="{xe:Tex '/Textures/_Starlight/Interface/language.png'}"
         BoundKey = "{x:Static is:ContentKeyFunctions.OpenLanguageMenu}"
-        ToolTip="{Loc 'language-menu-open-tooltip'}"
+        ToolTip="Open the Language Menu"
         MinSize="42 64"
         HorizontalExpand="True"
         AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"

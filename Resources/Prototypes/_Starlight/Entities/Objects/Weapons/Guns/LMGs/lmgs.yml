@@ -17,28 +17,29 @@
     slots:
     - Back
     - suitStorage
+  - type: GunRequiresWield
   - type: MagazineVisuals
     magState: mag
     steps: 4
     zeroVisible: true
   - type: Gun
-    minAngle: 25
-    maxAngle: 45
-    angleIncrease: 4
-    angleDecay: 16
+    minAngle: 20
+    maxAngle: 35
+    angleIncrease: 2
+    angleDecay: 10
     fireRate: 6
   - type: Appearance
   - type: ItemSlots
     slots:
       gun_chamber:
-        name: item-slot-component-slot-name-chamber
+        name: Chamber
         startingItem: CartridgeLightRifleSP
         priority: 1
         whitelist:
           tags:
             - CartridgeLightRifle
       gun_magazine:
-        name: item-slot-component-slot-name-magazine
+        name: Magazine
         startingItem: LightRifleHeavyMagazineSP
         whitelist:
           tags:
@@ -82,7 +83,7 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        name: item-slot-component-slot-name-magazine
+        name: Magazine
         startingItem: MagazineLightRifleMaxim
         insertSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
         ejectSound: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
@@ -90,7 +91,7 @@
           tags:
             - MagazineLightRiflePan
       gun_chamber:
-        name: item-slot-component-slot-name-chamber
+        name: Chamber
         startingItem: CartridgeLightRifleSP
         priority: 1
         whitelist:
@@ -101,10 +102,10 @@
     sprintModifier: 0.85
   - type: HeldSpeedModifier
   - type: Gun
-    minAngle: 24
-    maxAngle: 40
-    angleIncrease: 3
-    angleDecay: 12
+    minAngle: 20
+    maxAngle: 27
+    angleIncrease: 2
+    angleDecay: 10
     fireRate: 5
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/dp28.ogg

@@ -1,7 +1,7 @@
 - type: ghostTheme
   id: Bowmon
-  name: ghost-theme-bowmon-name
-  description: ghost-theme-bowmon-desc
+  name: Bowmon
+  description: a cute bowmon.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
@@ -14,8 +14,8 @@
 
 - type: ghostTheme
   id: Metroid
-  name: ghost-theme-metroid-name
-  description: ghost-theme-metroid-desc
+  name: Metroid
+  description: a cute metroid.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
@@ -28,8 +28,8 @@
 
 - type: ghostTheme
   id: Imp
-  name: ghost-theme-imp-name
-  description: ghost-theme-imp-desc
+  name: Imp
+  description: a cute imp.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
@@ -42,8 +42,8 @@
 
 - type: ghostTheme
   id: Revenant
-  name: ghost-theme-revenant-name
-  description: ghost-theme-revenant-desc
+  name: Revenant
+  description: a cute revenant.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
@@ -56,8 +56,8 @@
 
 - type: ghostTheme
   id: Ian
-  name: ghost-theme-ian-name
-  description: ghost-theme-ian-desc
+  name: Ian
+  description: A pure dog.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -71,8 +71,8 @@
 
 - type: ghostTheme
   id: IanCute
-  name: ghost-theme-ian-cute-name
-  description: ghost-theme-ian-cute-desc
+  name: IanCute
+  description: A pure dog.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -86,8 +86,8 @@
 
 - type: ghostTheme
   id: Skeleton
-  name: ghost-theme-skeleton-name
-  description: ghost-theme-skeleton-desc
+  name: Skeleton
+  description: skeleton.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -101,8 +101,8 @@
 
 - type: ghostTheme
   id: Sheet
-  name: ghost-theme-sheet-name
-  description: ghost-theme-sheet-desc
+  name: Sheet
+  description: Cute sheet.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -116,8 +116,8 @@
 
 - type: ghostTheme
   id: Cat
-  name: ghost-theme-cat-name
-  description: ghost-theme-cat-desc
+  name: Cat
+  description: A cute little cat.
   colorizeable: true
   spriteSpecifier:
     sprite:

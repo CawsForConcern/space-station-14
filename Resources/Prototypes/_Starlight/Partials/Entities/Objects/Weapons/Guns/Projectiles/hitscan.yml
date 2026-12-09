@@ -1,7 +1,0 @@
-- type: !PartialOnly entity
-  id: XrayLaser
-  components:
-  - type: HitscanPierce
-    chance: 1
-    pierceLevel: Rock
-    deviation: 0

@@ -81,7 +81,7 @@
     - Hair
     - Snout
     allowProfileOverride: false
-    customSpecieName: species-custom-name-doll
+    customSpecieName: "Creature of Flesh"
     sex: Unsexed
     eyeColor: '#FF0000'
     skinColor: '#FFFFFF'

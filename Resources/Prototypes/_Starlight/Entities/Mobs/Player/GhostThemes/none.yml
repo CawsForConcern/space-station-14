@@ -1,7 +1,7 @@
 - type: ghostTheme
   id: None
-  name: ghost-theme-none-name
-  description: ghost-theme-none-desc
+  name: Default
+  description: Just a regular boring guy.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -12,8 +12,8 @@
 
 - type: ghostTheme
   id: Mellow
-  name: ghost-theme-mellow-name
-  description: ghost-theme-mellow-desc
+  name: Mellow
+  description: a mellow ghost.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
@@ -23,8 +23,8 @@
 
 - type: ghostTheme
   id: Blazeit
-  name: ghost-theme-blazeit-name
-  description: ghost-theme-blazeit-desc
+  name: Blazeit
+  description: a blazeit ghost.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
@@ -34,8 +34,8 @@
 
 - type: ghostTheme
   id: Funkypurp
-  name: ghost-theme-funkypurp-name
-  description: ghost-theme-funkypurp-desc
+  name: Funkypurp
+  description: a funkypurp ghost.
   spriteSpecifier:
     sprite:
       sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
@@ -45,8 +45,8 @@
 
 - type: ghostTheme
   id: Moth
-  name: ghost-theme-moth-name
-  description: ghost-theme-moth-desc
+  name: Moth
+  description: a cute moth!
   colorizeable: true
   spriteSpecifier:
     sprite:

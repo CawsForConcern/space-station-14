@@ -65,14 +65,7 @@ public sealed partial class SharedTimedSpawnerSystem : EntitySystem
         for (var i = 0; i < number; i++)
         {
             var entity = random.Pick(component.Prototypes);
-            if (component.AllowContainerPlacement)
-            {
-                PredictedSpawnNextToOrDrop(entity, uid);
-            }
-            else
-            {
-                PredictedSpawnAtPosition(entity, coordinates);
-            }
+            PredictedSpawnAtPosition(entity, coordinates);
         }
 
         if (component.DespawnWhenDone)

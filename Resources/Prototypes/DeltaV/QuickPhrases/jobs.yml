@@ -131,7 +131,7 @@
   text: job-name-cargotech
 
 - type: quickPhrase
-  parent: BaseInterstellarTradeGuildJobPhrase # Starlight Salv is ITG now, not Logistics
+  parent: BaseLogisticsJobPhrase
   id: SalvageSpecialistPhrase
   text: job-name-salvagespec
 

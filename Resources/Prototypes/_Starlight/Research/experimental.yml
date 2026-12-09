@@ -40,7 +40,6 @@
     - ArtistCircuitBoard
     - NutimovCircuitBoard
     - JermovCircuitBoard
-    - JanimovCircuitBoard
   radioChannels:
     - Binary
 

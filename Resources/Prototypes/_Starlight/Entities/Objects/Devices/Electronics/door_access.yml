@@ -1,11 +1,11 @@
 # NT Representative
 - type: entity
   parent: DoorElectronics
-  id: DoorElectronicsNT
-  suffix: Nanotrasen, Locked
+  id: DoorElectronicsNtrep
+  suffix: Ntrep, Locked
   components:
   - type: AccessReader
-    access: [["NTPersonnel"]]
+    access: [["Ntrep"], ["BlueShield"]]
 
 # Robotics
 - type: entity

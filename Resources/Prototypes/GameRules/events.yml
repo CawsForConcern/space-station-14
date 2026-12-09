@@ -18,11 +18,11 @@
     - id: MouseMigration
     - id: PowerGridCheck
     - id: RandomSentience
-    - id: SlimesSpawnHorde
+    - id: SlimesSpawn
     - id: SolarFlare
-    - id: SnakeSpawnHorde
-    - id: SpiderClownSpawnHorde
-    - id: SpiderSpawnHorde
+    - id: SnakeSpawn
+    - id: SpiderClownSpawn
+    - id: SpiderSpawn
     - id: VentClog
     # Starlight Start
     - id: PsychicScreach
@@ -442,91 +442,85 @@
     duration: 60
   - type: VentClogRule
 
-# Critters
-
 - type: entity
-  id: SlimesSpawnHorde
+  id: SlimesSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
     globalAnnouncement: false # Starlight
-    startAnnouncement: station-event-vent-creatures-start-horde-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement
     startAudio:
       path: /Audio/_Starlight/Announcements/attention.ogg
     earliestStart: 40 # 🌟Starlight🌟 Casualization
     minimumPlayers: 15
     weight: 3.5 # 🌟Starlight🌟 Casualization
-    duration: 5
-    maxDuration: 20
-  - type: VentHordeRule
-    table: !type:GroupSelector
-      rolls: 4, 8
-      children:
-      - id: MobAdultSlimesBlueAngry
-      - id: MobAdultSlimesGreenAngry
-      - id: MobAdultSlimesYellowAngry
+    duration: 60
+  - type: VentCrittersRule
+    entries:
+    - id: MobAdultSlimesBlueAngry
+      prob: 0.02
+    - id: MobAdultSlimesGreenAngry
+      prob: 0.02
+    - id: MobAdultSlimesYellowAngry
+      prob: 0.02
 
 - type: entity
-  id: SnakeSpawnHorde
+  id: SnakeSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
     globalAnnouncement: false # Starlight
-    startAnnouncement: station-event-vent-creatures-start-horde-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement
     startAudio:
       path: /Audio/Announcements/attention.ogg
     earliestStart: 40 # 🌟Starlight🌟 Casualization
     minimumPlayers: 15
     weight: 3.5 # 🌟Starlight🌟 Casualization
-    duration: 5
-    maxDuration: 20
-  - type: VentHordeRule
-    table: !type:GroupSelector
-      rolls: 4, 8
-      children:
-      - id: MobPurpleSnake
-      - id: MobSmallPurpleSnake
-      - id: MobCobraSpace
+    duration: 60
+  - type: VentCrittersRule
+    entries:
+    - id: MobPurpleSnake
+      prob: 0.02
+    - id: MobSmallPurpleSnake
+      prob: 0.02
+    - id: MobCobraSpace
+      prob: 0.02
 
 - type: entity
-  id: SpiderSpawnHorde
+  id: SpiderSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
     globalAnnouncement: false # Starlight
-    startAnnouncement: station-event-vent-creatures-start-horde-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement
     startAudio:
       path: /Audio/_Starlight/Announcements/attention.ogg
     earliestStart: 40 # 🌟Starlight🌟 Casualization
     minimumPlayers: 15
     weight: 3.5 # 🌟Starlight🌟 Casualization
-    duration: 5
-    maxDuration: 20
-  - type: VentHordeRule
-    table: !type:GroupSelector
-      rolls: 4, 8
-      children:
-      - id: MobGiantSpiderAngry
+    duration: 60
+  - type: VentCrittersRule
+    entries:
+    - id: MobGiantSpiderAngry
+      prob: 0.05
 
 - type: entity
-  id: SpiderClownSpawnHorde
+  id: SpiderClownSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
     globalAnnouncement: false # Starlight
-    startAnnouncement: station-event-vent-creatures-start-horde-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement
     startAudio:
       path: /Audio/_Starlight/Announcements/attention.ogg
     earliestStart: 40 # 🌟Starlight🌟 Casualization
     minimumPlayers: 20
     weight: 1.5
-    duration: 5
-    maxDuration: 20
-  - type: VentHordeRule
-    table: !type:GroupSelector
-      rolls: 4, 8
-      children:
-      - id: MobClownSpider
+    duration: 60
+  - type: VentCrittersRule
+    entries:
+    - id: MobClownSpider
+      prob: 0.05
 
 - type: entity
   id: ZombieOutbreak

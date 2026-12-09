@@ -12,14 +12,10 @@ public sealed partial class GhostThemePrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     [DataField("name")]
-    private LocId _name = string.Empty;
+    public string Name { get; private set; } = string.Empty;
 
     [DataField("description")]
-    private LocId _description = string.Empty;
-
-    public string Name => Loc.GetString(_name);
-
-    public string Description => Loc.GetString(_description);
+    public string Description { get; private set; } = string.Empty;
 
     [DataField("spriteSpecifier", required: true)]
     public ExtendedSpriteSpecifier SpriteSpecifier { get; private set; } = default!;

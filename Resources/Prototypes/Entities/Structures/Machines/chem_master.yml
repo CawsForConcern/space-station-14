@@ -106,7 +106,7 @@
           # Starlight start - patch output and pAI slot
           - PatchPack
       pai_slot:
-        name: item-slot-component-slot-name-personal-ai
+        name: Personal AI Device
         ejectOnInteract: true
         whitelist:
           components:

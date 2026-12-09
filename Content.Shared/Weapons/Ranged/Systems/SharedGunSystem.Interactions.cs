@@ -41,8 +41,7 @@ public abstract partial class SharedGunSystem
             && (uid == leftGun || uid == rightGun))
         {
             var isActive = TryComp<DualWieldComponent>(args.User, out var dw) && dw.Active;
-            var canDual = TryComp<CanDualWieldComponent>(leftGun, out var leftCanDual) && leftCanDual.Enabled
-                && TryComp<CanDualWieldComponent>(rightGun, out var rightCanDual) && rightCanDual.Enabled;
+            var canDual = HasComp<CanDualWieldComponent>(leftGun) && HasComp<CanDualWieldComponent>(rightGun);
             args.Verbs.Add(new AlternativeVerb
             {
                 Text = isActive

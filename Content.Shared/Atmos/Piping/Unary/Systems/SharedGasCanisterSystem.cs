@@ -6,7 +6,6 @@ using Content.Shared.Database;
 using Content.Shared.NodeContainer;
 using Robust.Shared.Containers;
 using GasCanisterComponent = Content.Shared.Atmos.Piping.Unary.Components.GasCanisterComponent;
-using GasCanisterHoseSlotComponent = Content.Shared._Starlight.Atmos.Piping.Unary.Components.GasCanisterHoseSlotComponent;
 
 namespace Content.Shared.Atmos.Piping.Unary.Systems;
 
@@ -126,17 +125,8 @@ public abstract partial class SharedGasCanisterSystem : EntitySystem
 
     private void OnCanisterInsertAttempt(EntityUid uid, GasCanisterComponent component, ref ItemSlotInsertAttemptEvent args)
     {
-        if (args.Slot.ID != component.ContainerName) // Starlight: args.User == null is a shortcut that prevents our hose from working
+        if (args.Slot.ID != component.ContainerName || args.User == null)
             return;
-
-        // Starlight - start
-        // This prevents the normal interaction with gas tanks while the hose is attached (refilling ability)
-        if (TryComp<GasCanisterHoseSlotComponent>(uid, out var hoseSlot) && hoseSlot.HoseSlot.HasItem)
-        {
-            args.Cancelled = true;
-            return;
-        }
-        // Starlight - end
 
         // Could whitelist but we want to check if it's open so.
         if (!TryComp<GasTankComponent>(args.Item, out var gasTank) || gasTank.IsValveOpen)

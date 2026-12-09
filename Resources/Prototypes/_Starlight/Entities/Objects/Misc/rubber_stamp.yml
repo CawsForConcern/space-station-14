@@ -7,7 +7,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-magistrate
+    stampedName: Magistrate
     stampedColor: "#FF5297"
     stampState: "paper_stamp-magistrate"
   - type: Sprite
@@ -22,7 +22,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-ntrep
+    stampedName: "NanoTrasen Representative"
     stampedColor: "#fcc032"
     stampState: "paper_stamp-ntrep"
   - type: Sprite
@@ -52,7 +52,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-bso
+    stampedName: "Blueshield Officer"
     stampedColor: "#004281"
     stampState: "paper_stamp-bso"
   - type: Sprite
@@ -91,22 +91,6 @@
       sprite: _Starlight/Objects/Misc/stamps.rsi
       state: stamp-assistantmanager
 
-# Assistant stamp
-- type: entity
-  name: assistant's rubber stamp
-  parent: RubberStampBase
-  id: RubberStampAssistant
-  description: A rubber stamp for stamping important documents. The greenest of the green. The assistant's assistant. The assistant to the assistant. When you see this stamp, things are about to get real. You are about to get stamped.
-  suffix: DO NOT MAP
-  components:
-    - type: Stamp
-      stampedName: "Assistant"
-      stampedColor: "#61c732"
-      stampState: "paper_stamp-assistant"
-    - type: Sprite
-      sprite: _Starlight/Objects/Misc/stamps.rsi
-      state: stamp-assistant
-
 # CC Division Stamps
 - type: entity
   name: central administration division rubber stamp
@@ -116,7 +100,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-cad
+    stampedName: "Central Administration Division"
     stampedColor: "#1155CC"
     stampState: "paper_stamp-cap"
   - type: Sprite
@@ -130,7 +114,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-ccd
+    stampedName: "Central Cargo Division"
     stampedColor: "#9e794a"
     stampState: "paper_stamp-qm"
   - type: Sprite
@@ -144,7 +128,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-ced
+    stampedName: "Central Engineering Division"
     stampedColor: "#e39919"
     stampState: "paper_stamp-ntrep"
   - type: Sprite
@@ -158,7 +142,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-cid
+    stampedName: "Central Intelligence Division"
     stampedColor: "#660089"
     stampState: "paper_stamp-rd"
   - type: Sprite
@@ -172,7 +156,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-cmd
+    stampedName: "Central Medical Division"
     stampedColor: "#0AAFC3"
     stampState: "paper_stamp-cmo"
   - type: Sprite
@@ -186,7 +170,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-crd
+    stampedName: "Central Research Division"
     stampedColor: "#9900FF"
     stampState: "paper_stamp-rd"
   - type: Sprite
@@ -200,7 +184,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-cdd
+    stampedName: "Central Domestic Division"
     stampedColor: "#6AA84F"
     stampState: "paper_stamp-centcom"
   - type: Sprite
@@ -214,7 +198,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-csod
+    stampedName: "Central Special Operations Division"
     stampedColor: "#741B47"
     stampState: "paper_stamp-magistrate"
   - type: Sprite
@@ -229,7 +213,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-csd
+    stampedName: "Central Security Division"
     stampedColor: "#cc0000"
     stampState: "paper_stamp-hos"
   - type: Sprite
@@ -277,7 +261,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-acknowledged
+    stampedName: "Acknowledged"
     stampedColor: "#79ae00"
     stampState: "paper_stamp-ok"
   - type: Sprite
@@ -292,7 +276,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-missing-stamps
+    stampedName: "Missing Stamps"
     stampedColor: "#9b5100"
     stampState: "paper_stamp-deny"
   - type: Sprite
@@ -307,7 +291,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-incorrect-stamps
+    stampedName: "Incorrect Stamps"
     stampedColor: "#9b5100"
     stampState: "paper_stamp-deny"
   - type: Sprite
@@ -322,7 +306,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-incorrect-form
+    stampedName: "Incorrect Form"
     stampedColor: "#9b3600"
     stampState: "paper_stamp-deny"
   - type: Sprite
@@ -337,7 +321,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-incomplete-form
+    stampedName: "Incomplete Form"
     stampedColor: "#9b3600"
     stampState: "paper_stamp-deny"
   - type: Sprite
@@ -352,7 +336,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-sent-to-ats
+    stampedName: "Sent to ATS"
     stampedColor: "#b3844b"
     stampState: "paper_stamp-qm"
   - type: Sprite
@@ -367,7 +351,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-defer-to-command
+    stampedName: "Defer to Command"
     stampedColor: "#fcc032"
     stampState: "paper_stamp-ntrep"
   - type: Sprite
@@ -382,7 +366,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-standby
+    stampedName: "Standby"
     stampedColor: "#e0c300"
     stampState: "paper_stamp-standby"
   - type: Sprite
@@ -431,7 +415,7 @@
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-salvage-lead
+    stampedName: "Salvage Lead"
     stampedColor: "#846433"
     stampState: "paper_stamp-salvagelead"
   - type: Sprite
@@ -447,7 +431,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-tsf
+    stampedName: "Trans-Solar Federation"
     stampedColor: "#22a7ff"
     stampState: "paper_stamp-cap"
   - type: Sprite
@@ -461,7 +445,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-tsmc
+    stampedName: "Trans-Solar Marine Corps"
     stampedColor: "#22a7ff"
     stampState: "paper_stamp-bso"
   - type: Sprite
@@ -475,7 +459,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-solgov-law
+    stampedName: "Solgov Law Enforcement"
     stampedColor: "#22a7ff"
     stampState: "paper_stamp-lawyer"
   - type: Sprite
@@ -489,7 +473,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-solgov-rep
+    stampedName: "Solgov Representative"
     stampedColor: "#22a7ff"
     stampState: "paper_stamp-bso"
   - type: Sprite
@@ -503,7 +487,7 @@
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-solgov-traders
+    stampedName: "Solgov Traders"
     stampedColor: "#B45F06"
     stampState: "paper_stamp-qm"
   - type: Sprite
@@ -523,18 +507,3 @@
     - type: Sprite
       state: stamp-hop
 
-# ITG stamp
-- type: entity
-  name: ITG stamp
-  parent: RubberStampBase
-  id: RubberStampITG
-  description: A rubber stamp for stamping important documents.
-  suffix: DO NOT MAP
-  components:
-  - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-itg
-    stampedColor: "#b3844b"
-    stampState: "paper_stamp-qm"
-  - type: Sprite
-    sprite: _Starlight/Objects/Misc/stamps.rsi
-    state: stamp-senttoATS

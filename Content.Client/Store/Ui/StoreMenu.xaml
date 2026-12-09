@@ -27,13 +27,13 @@
                     Name="ToggleViewButton"
                     MinWidth="64"
                     HorizontalAlignment="Right"
-                    Text="{Loc 'store-view-grid'}" />
+                    Text="Grid" />
             </BoxContainer>
             <LineEdit
                 Name="SearchBar"
                 Margin="4"
                 HorizontalExpand="True"
-                PlaceHolder="{Loc 'store-search'}" />
+                PlaceHolder="Search" />
             <PanelContainer VerticalExpand="True">
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#000000FF" />

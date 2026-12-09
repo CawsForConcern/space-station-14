@@ -20,10 +20,8 @@
       - Hybrid
     delay: 1.6
     damage:
-      types:
-        Blunt: -4
-        Piercing: -4
-        Slash: -4 # 4 for each type in the group
+      groups:
+        Brute: -12 # 4 for each type in the group
     healingBeginSound:
       path: "/Audio/Items/Medical/brutepack_begin.ogg"
     healingEndSound:

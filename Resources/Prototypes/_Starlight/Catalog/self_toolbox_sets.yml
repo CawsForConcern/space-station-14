@@ -1,24 +1,23 @@
 - type: thiefBackpackSet
   id: SaboteurSELF
-  name: thief-backpack-category-saboteur-self-name
+  name: The Saboteur
   description: self-backpack-category-saboteur-description
   sprite:
     sprite: Objects/Tools/jaws_of_life.rsi
     state: syn_jaws_pry
   content:
   - SyndicateJawsOfLife
-  - WelderExperimental
-  - Omnitool
+  - WelderIndustrialAdvanced
+  - PowerDrill
   - Multitool
-  - C4
-  - C4
+  - ClothingHandsGlovesInsulatedChameleon
+  - RadioJammer
   - FreedomImplanter
-  - EmpImplanter
-  - WeaponPistolDeagle
+  - ClothingEyesGlassesMeson
 
 - type: thiefBackpackSet
   id: PressSELF
-  name: thief-backpack-category-press-self-name
+  name: The Press
   description: self-backpack-category-press-description
   sprite:
     sprite: _Moffstation/Objects/Tools/handheld_camera.rsi
@@ -29,18 +28,10 @@
   - MicrophoneInstrument
   - VoiceMaskImplanter
   - ScramImplanter
-  - BoxStampsFake
-  - CyberPen
-  - BoxTapeRecorder
-  - ClothingHeadHatFedoraPress
-  - ClothingMultipleHeadphonesReporter
-  - HoloReporterPin
-  - ClothingOuterPressArmor
-  - ClothingUniformJumpsuitReporter
 
 - type: thiefBackpackSet
   id: SpySELF
-  name: thief-backpack-category-spy-self-name
+  name: The Spy
   description: self-backpack-category-spy-description
   sprite:
     sprite: Objects/Devices/camera_bug.rsi
@@ -48,6 +39,5 @@
   content:
   - StorageImplanter
   - ChameleonProjector
-  - WeaponEnergyCrossbowWorn
+  - WeaponPistolStechkin
   - CameraBug
-  - RadioJammer

@@ -86,15 +86,11 @@
     - Alive
     - Critical
     damage:
-      types:
-        Asphyxiation: -1
-        Blunt: -0.33
-        Piercing: -0.33
-        Slash: -0.33
-        Heat: -0.33
-        Cold: -0.33
-        Shock: -0.33
-        Poison: -1
+      groups:
+        Airloss: -1
+        Brute: -1
+        Burn: -1
+        Toxin: -1
 
 - type: entity
   parent: [ MobEeepBase ]
@@ -148,9 +144,7 @@
     damage:
       types:
         Shock: 5
-        Blunt: 0.66
-        Piercing: 0.66
-        Slash: 0.66
+        Brute: 2
   - type: StaminaDamageOnHit
     damage: 20
   - type: Solution

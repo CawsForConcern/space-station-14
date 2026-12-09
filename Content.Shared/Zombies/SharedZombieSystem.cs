@@ -5,7 +5,7 @@ using Content.Shared.NameModifier.EntitySystems;
 
 namespace Content.Shared.Zombies;
 
-public abstract partial class SharedZombieSystem : EntitySystem //Starlight: Made this partial
+public abstract class SharedZombieSystem : EntitySystem
 {
     /// <inheritdoc/>
     public override void Initialize()

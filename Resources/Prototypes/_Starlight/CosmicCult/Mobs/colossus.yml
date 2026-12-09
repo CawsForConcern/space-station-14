@@ -123,7 +123,7 @@
     - DoorBumpOpener
     - Unimplantable
   - type: Damageable
-    damageContainer: MalignStructure
+    damageContainer: StructuralInorganic
     damageModifierSet: Malignstone
   - type: Destructible
     thresholds:
@@ -173,7 +173,9 @@
     maximumHealthScaling: 0.25
   - type: ToolRefinable
     refineTime: 16
-    refineResult: []
+    refineResult:
+    - id: CosmicCultMindSink
+      amount: 1
   - type: PointLight
     color: "#42a4ae"
     radius: 4

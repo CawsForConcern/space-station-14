@@ -172,7 +172,7 @@
           - ShuttleDestinationCoordinates
       # Starlight-start: added PAI slot to shuttle console.
       pai_slot:
-        name: item-slot-component-slot-name-personal-ai
+        name: Personal AI Device
         ejectOnInteract: true
         ejectOnBreak: true # Starlight: eject PAI when console is destroyed so it isn't voided.
         whitelist:
@@ -722,7 +722,6 @@
     - Engineering
     - Law
     - NanoTrasen
-    - ITG
   # Starlight-edit: End
     privilegedIdSlot:
       name: id-card-console-privileged-id

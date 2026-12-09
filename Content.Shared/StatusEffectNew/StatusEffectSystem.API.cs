@@ -218,8 +218,7 @@ public sealed partial class StatusEffectsSystem
     )
     {
         time = default;
-        // Starlight: Most entities do not have a status effect container.
-        if (container is null && !TryComp(uid, out container))
+        if (!Resolve(uid, ref container))
             return false;
 
         foreach (var effect in container.ActiveStatusEffects?.ContainedEntities ?? [])

@@ -7,7 +7,7 @@ public sealed partial class RandomFuseDefectComponent : DefectComponent
 {
     public RandomFuseDefectComponent()
     {
-        DefectLabel = "defect-label-corroded-fuse";
+        DefectLabel = "corroded fuse";
     }
 
     // Minimum fuse delay in seconds (inclusive).

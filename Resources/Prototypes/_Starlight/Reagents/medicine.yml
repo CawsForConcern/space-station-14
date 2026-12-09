@@ -23,10 +23,11 @@
         amount: 0.2
     Bloodstream:
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         damage:
-          Burn: -4
-          Brute: -4
+          groups:
+            Burn: -4
+            Brute: -4
 
 
 - type: reagent
@@ -83,7 +84,7 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Avali, Resomi, Vox ]
-        amount: 9
+        amount: 3
         # Starlight-Start: Cyclorite Metabolism
       - !type:AdjustReagent # Amoxla for Cyclorites is a toxin not medicine
         conditions:

@@ -11,7 +11,7 @@
     layoutId: AirlockService
 
 - type: entity
-  parent: AirlockNT # Starlight
+  parent: Airlock # Starlight
   id: AirlockInternalAffairsLocked # Starlight
   suffix: Internal Affairs, Locked # Starlight
   components:
@@ -464,7 +464,7 @@
     layoutId: AirlockService
 
 - type: entity
-  parent: AirlockNTGlass # Starlight
+  parent: AirlockGlass # Starlight
   id: AirlockInternalAffairsGlassLocked # Starlight
   suffix: Internal Affairs, Locked # Starlight
   components:

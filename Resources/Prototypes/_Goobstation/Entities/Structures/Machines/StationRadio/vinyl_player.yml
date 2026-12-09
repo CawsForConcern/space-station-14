@@ -58,7 +58,7 @@
   - type: ItemSlots
     slots:
       vinyl:
-        name: item-slot-component-slot-name-vinyl
+        name: vinyl
         whitelist:
           components:
           - Vinyl

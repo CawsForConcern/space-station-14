@@ -59,7 +59,7 @@
 
 - type: material
   id: SalvageTicket
-  name: materials-salvage-ticket
+  name: ticket
   unit: materials-unit-credit
   stackEntity: SalvageTicket
   icon: { sprite: /Textures/_Starlight/Objects/Economy/salvage_ticket.rsi, state: icon }

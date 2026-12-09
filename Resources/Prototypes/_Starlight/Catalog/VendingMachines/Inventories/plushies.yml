@@ -332,17 +332,6 @@
     stock: 1
 
 - type: listing
-  id: VendorPlushieKiki
-  productEntity: PlushieKiki
-  cost:
-    NTCredit: 20
-  categories:
-  - SLPlushies
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 3
-
-- type: listing
   id: VendorPlushieKitten
   productEntity: PlushieKitten
   cost:

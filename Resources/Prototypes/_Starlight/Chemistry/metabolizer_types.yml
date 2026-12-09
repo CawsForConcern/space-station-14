@@ -29,7 +29,3 @@
 - type: metabolizerType
   id: Doll
   name: metabolizer-type-doll
-
-- type: metabolizerType
-  id: Experiment
-  name: metabolizer-type-experiment

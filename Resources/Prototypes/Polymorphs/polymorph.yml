@@ -46,8 +46,8 @@
     inventory: Drop
     transferName: true
     transferDamage: true
-    revertOnCrit: true # Starlight, don't get RR'd by becoming skeleton
-    revertOnDeath: true # Starlight
+    revertOnCrit: false
+    revertOnDeath: false
     polymorphSound: !type:SoundPathSpecifier
       path: /Audio/Magic/forcewall.ogg
     exitPolymorphSound: !type:SoundPathSpecifier

@@ -1,6 +1,0 @@
-- type: !PartialOnly entity
-  id: ActionWake
-  components:
-  - type: Action
-    checkConsciousness: false
-    raiseOnUser: true

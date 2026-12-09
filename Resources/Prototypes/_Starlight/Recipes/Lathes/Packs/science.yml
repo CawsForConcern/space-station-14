@@ -14,8 +14,3 @@
   id: StarlightLatheBoardsEmag
   recipes:
   - ProtolatheMachineCircuitboard
-
-- type: latheRecipePack
-  id: StarlightExperimentalwelderOnly
-  recipes:
-  - WelderExperimental

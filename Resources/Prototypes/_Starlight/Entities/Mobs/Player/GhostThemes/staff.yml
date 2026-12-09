@@ -1,7 +1,7 @@
 - type: ghostTheme
   id: Abomination
-  name: ghost-theme-abomination-name
-  description: ghost-theme-abomination-desc
+  name: Abomination
+  description: Cute man.
   spriteSpecifier:
     sprite:
       sprite: Mobs/Demons/abomination.rsi
@@ -14,8 +14,8 @@
 
 - type: ghostTheme
   id: SpaceDragonStaffTheme
-  name: ghost-theme-space-dragon-staff-theme-name
-  description: ghost-theme-space-dragon-staff-theme-desc
+  name: Space Dragon
+  description: Giant space fish.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -29,8 +29,8 @@
 
 - type: ghostTheme
   id: BuffRatKingTheme
-  name: ghost-theme-buff-rat-king-theme-name
-  description: ghost-theme-buff-rat-king-theme-desc
+  name: Buff Rat King
+  description: The Buff Rat King, ruler of all rats.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -44,8 +44,8 @@
 
 - type: ghostTheme
   id: FoxTheme
-  name: ghost-theme-fox-theme-name
-  description: ghost-theme-fox-theme-desc
+  name: Fox
+  description: A cute fox.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -59,8 +59,8 @@
 
 - type: ghostTheme
   id: LizardPlushie
-  name: ghost-theme-lizard-plushie-name
-  description: ghost-theme-lizard-plushie-desc
+  name: Lizard Plushie
+  description: Weh!
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -74,8 +74,8 @@
 
 - type: ghostTheme
   id: MothroachTheme
-  name: ghost-theme-mothroach-theme-name
-  description: ghost-theme-mothroach-theme-desc
+  name: Mothroach
+  description: A Mothroach, the most feared creature in space.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -89,8 +89,8 @@
 
 - type: ghostTheme
   id: ScurretTheme
-  name: ghost-theme-scurret-theme-name
-  description: ghost-theme-scurret-theme-desc
+  name: Scurret
+  description: A Scurret, legally distinct!.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -104,8 +104,8 @@
 
 - type: ghostTheme
   id: WispTheme
-  name: ghost-theme-wisp-theme-name
-  description: ghost-theme-wisp-theme-desc
+  name: Wisp
+  description: A faint, curious wisp, its glow like a guiding hand of a senior mind behind the veil.
   colorizeable: true
   spriteSpecifier:
     sprite:
@@ -119,8 +119,8 @@
 
 - type: ghostTheme
   id: CustodianTheme
-  name: ghost-theme-custodian-theme-name
-  description: ghost-theme-custodian-theme-desc
+  name: Custodian
+  description: A floating horror, steady with the confidence of a creator.
   colorizeable: true
   spriteSpecifier:
     sprite:

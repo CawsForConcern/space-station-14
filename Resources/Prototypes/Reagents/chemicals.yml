@@ -214,9 +214,10 @@
   metabolisms:
     Bloodstream:
       effects:
-      - !type:EvenHealthChange
+      - !type:HealthChange
         damage:
-          Brute: -4
+          groups:
+            Brute: -4
       - !type:GenericStatusEffect
         key: Adrenaline
         component: IgnoreSlowOnDamage

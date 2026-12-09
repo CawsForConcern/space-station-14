@@ -29,7 +29,7 @@
   - type: ItemSlots
     slots:
       fuel:
-        name: item-slot-component-slot-name-fuel
+        name: fuel slot
         insertOnInteract: false
         ejectOnInteract: false
         whitelist:

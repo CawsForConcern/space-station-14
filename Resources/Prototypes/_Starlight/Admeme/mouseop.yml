@@ -84,8 +84,8 @@
     allowMovement: true
     allowSpeech: true
     makeSentient: true
-    name: ghost-role-information-mob-nyr-mouse-ops-name
-    description: ghost-role-information-mob-nyr-mouse-ops-description
+    name: red mouse!
+    description: "You are mouff leader. Your goal is to steal cheese from heads!"
     mindRoles:
     - MindRoleGhostRoleTeamAntagonist
     raffle:
@@ -221,7 +221,7 @@
   equipment:
     outerClothingpin: ClothingOuterHardsuitSyndieMouseOps
     earspin: ClothingHeadsetAltSyndicateUnremovable
-    idmouse: SyndiOperativeIDCard
+    idmouse: AgentIDCard
     glovespin: ClothingHandsGlovesCombatmous
     backpin: ClothingBackpackDuffelSyndicateAmmoMouse
 

@@ -26,7 +26,7 @@
   suffix: Reptilian
   components:
   - type: OrganTongue
-    allowedEmotes: ['Liss', 'Lurr', 'Rattle']
+    allowedEmotes: ['Thump', 'Liss', 'Lurr', 'Rattle']
     sounds:
       Male: MaleReptilian
       Female: FemaleReptilian

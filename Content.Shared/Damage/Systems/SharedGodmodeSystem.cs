@@ -69,6 +69,13 @@ public abstract partial class SharedGodmodeSystem : EntitySystem
 
     public virtual void EnableGodmode(EntityUid uid, GodmodeComponent? godmode = null)
     {
+        godmode ??= EnsureComp<GodmodeComponent>(uid);
+
+        if (TryComp<DamageableComponent>(uid, out var damageable))
+        {
+            godmode.OldDamage = new DamageSpecifier(damageable.Damage);
+        }
+
         // Rejuv to cover other stuff
         RaiseLocalEvent(uid, new RejuvenateEvent());
     }
@@ -77,6 +84,11 @@ public abstract partial class SharedGodmodeSystem : EntitySystem
     {
         if (!Resolve(uid, ref godmode, false))
             return;
+
+        if (godmode.OldDamage != null)
+        {
+            _damageable.SetDamage(uid, godmode.OldDamage);
+        }
 
         RemComp<GodmodeComponent>(uid);
     }

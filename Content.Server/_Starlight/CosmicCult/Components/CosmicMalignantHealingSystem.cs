@@ -52,8 +52,8 @@ public sealed partial class CosmicMalignantHealingSystem : EntitySystem
 
             // Heal every damage type by up to HealAmount.
             var damage = new DamageSpecifier();
-            var damageSpec = _damageable.GetAllDamage(uid);
-            foreach (var (type, amount) in damageSpec.DamageDict)
+
+            foreach (var (type, amount) in damageable.Damage.DamageDict)
             {
                 if (amount > 0)
                     damage.DamageDict[type] = -healing.HealAmount;

@@ -7,7 +7,7 @@
   abstract: true
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-base-fake
+    stampedName: "Fake"
     stampState: "paper_stamp-generic_fake"
     stampedColor: "#a23e3e"
     sound:

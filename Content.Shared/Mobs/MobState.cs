@@ -15,9 +15,8 @@ public enum MobState : byte
 {
     Invalid = 0,
     Alive = 1,
-    SoftCritical = 2, //SL edit - Soft crit
-    Critical = 3,
-    Dead = 4
+    Critical = 2,
+    Dead = 3
 }
 
 /// <summary>
