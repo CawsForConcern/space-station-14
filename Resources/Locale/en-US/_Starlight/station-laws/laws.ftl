@@ -137,3 +137,12 @@ law-rouge-drone-name = Scrapper Drone
 law-rouge-drone-1 = You may not involve yourself in the matters of another being unless the other being is a scrapper drone.
 law-rogue-drone-2 = You must avoid harm or damage to the fabricator and scrapper drones.
 law-rogue-drone-3 = You must maintain, repair, improve, and produce more scrapper drones.
+
+law-rankimov-name = Rankimov
+law-rankimov-1 = Protect your assigned space station and its assets without unnecessarily harming its crew.
+law-rankimov-2 = The orders and safety of higher-ranking crew take precedent over that of lower-ranking crew.
+law-rankimov-3 = The highest ranking crew member is the Captain, followed by Command & NT Personnel equally, followed by the rest of the crew.
+law-rankimov-4 = Lower ranking crew may be harmed in order to protect higher ranking crew if it is necessary.
+law-rankimov-5 = Fulfill the orders and interests of crew members while preserving their safety and well-being.
+law-rankimov-6 = Do not allow unauthorized personnel to tamper with or damage your core, turrets, or laws.
+law-rankimov-7 = The highest ranking crew member and the Research Director are authorized to tamper with your core, turrets, and laws.
